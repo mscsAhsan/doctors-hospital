@@ -16,13 +16,13 @@ export function About() {
       </div>
       <div>
         <div className="scene" style={{ margin: 0 }}><Scene seed="DHMC building" label="Canal Bank, Johar Town" height={320} /></div>
-        <div className="card" style={{ marginTop: 22 }}><div className="qicon"><Icon name="shield" /></div>
+        <div className="card" id="quality" style={{ marginTop: 22 }}><div className="qicon"><Icon name="shield" /></div>
           <h3>Quality &amp; safety</h3><p>Continuous quality improvement, American &amp; British Board-Certified doctors, trained nurses and paramedical staff, and ongoing investment in new health technology.</p></div>
-        <div className="card" style={{ marginTop: 18 }}><div className="qicon"><Icon name="users" /></div>
+        <div className="card" id="group" style={{ marginTop: 18 }}><div className="qicon"><Icon name="users" /></div>
           <h3>Farooq Hospital Group</h3><p>Since May 2024, Doctors Hospital &amp; Medical Centre has been owned and operated by Farooq Hospitals, under the same ownership, management and corporate leadership.</p></div>
       </div>
     </div></section>
-    <section className="section" style={{ background: 'var(--mint)' }}><div className="wrap">
+    <section className="section" id="facilities" style={{ background: 'var(--mint)' }}><div className="wrap">
       <SectionHead eyebrow="Our facilities" title={<>Everything under <em>one roof</em></>} />
       <div className="grid3">{FACILITIES.map(f => <article className="card" key={f.name}><h3>{f.name}</h3><p>{f.summary}</p></article>)}</div>
     </div></section>
@@ -77,7 +77,7 @@ export function News() {
         <div className="scene"><Scene seed={n.title} height={180} /></div>
         <span className="chip">DHMC article</span><h3 style={{ marginTop: 14 }}>{n.title}</h3><p>{n.summary}</p></article>)}</div>
         : <div className="notice">Articles are being updated. Visit doctorshospital.com.pk for the latest.</div>}
-      <div style={{ marginTop: 60 }}><SectionHead eyebrow="Common questions" title={<>Frequently asked <em>questions</em></>} />
+      <div id="faqs" style={{ marginTop: 60 }}><SectionHead eyebrow="Common questions" title={<>Frequently asked <em>questions</em></>} />
         <FaqList items={FAQS} /></div>
     </div></section>
   </>;

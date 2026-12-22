@@ -49,7 +49,7 @@ export const deptIcon = name => {
   return 'cross';
 };
 
-const HUES = [['#0b4a41', '#0e7c66'], ['#123c5c', '#1d6f8e'], ['#5c3a10', '#c98f1f'], ['#3c2a5c', '#6b4fa1'], ['#5c1f2e', '#a13d55']];
+const HUES = [['#dceef6', '#b7d9ea'], ['#e2f2f1', '#bfe3e0'], ['#e8eef7', '#c3d4ea'], ['#eef5f9', '#cfe4ef'], ['#e6f0f7', '#bcd6e8']];
 const hash = s => [...s].reduce((a, c) => a + c.charCodeAt(0), 0);
 export function Scene({ seed = 'DHMC', label = '', height = 210 }) {
   const [a, b] = HUES[hash(seed) % HUES.length];
@@ -58,12 +58,12 @@ export function Scene({ seed = 'DHMC', label = '', height = 210 }) {
     <svg viewBox="0 0 640 360" style={{ width: '100%', height, objectFit: 'cover' }} role="img" aria-label={label || seed} preserveAspectRatio="xMidYMid slice">
       <defs><linearGradient id={gid} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
       <rect width="640" height="360" fill={`url(#${gid})`} />
-      <circle cx="540" cy="60" r="120" fill="rgba(255,255,255,.10)" /><circle cx="80" cy="320" r="140" fill="rgba(0,0,0,.14)" />
-      <g fill="rgba(255,255,255,.16)"><rect x="90" y="150" width="150" height="180" rx="10" /><rect x="260" y="95" width="190" height="235" rx="10" /><rect x="470" y="175" width="110" height="155" rx="10" /></g>
-      <g fill="rgba(255,217,138,.85)">{[0,1,2,3].map(r => [0,1,2,3,4].map(c => <rect key={r+'-'+c} x={282 + c * 34} y={150 + r * 42} width="18" height="24" rx="3" opacity={((r + c + hash(seed)) % 3) ? .9 : .35} />))}</g>
-      <path d="M340 52h30v30h30v30h-30v30h-30v-30h-30V82h30z" fill="#e8b34b" />
-      <path d="M0 332 Q160 300 320 326 T640 318 V360 H0z" fill="rgba(0,0,0,.22)" />
-      {label && <text x="320" y="322" textAnchor="middle" fill="#fff" fontFamily="Fraunces,Georgia,serif" fontSize="27" fontWeight="650">{label}</text>}
+      <circle cx="540" cy="60" r="120" fill="rgba(255,255,255,.55)" /><circle cx="80" cy="320" r="140" fill="rgba(14,124,134,.10)" />
+      <g fill="rgba(255,255,255,.88)" stroke="rgba(11,53,86,.14)"><rect x="90" y="150" width="150" height="180" rx="10" /><rect x="260" y="95" width="190" height="235" rx="10" /><rect x="470" y="175" width="110" height="155" rx="10" /></g>
+      <g fill="rgba(14,124,134,.55)">{[0,1,2,3].map(r => [0,1,2,3,4].map(c => <rect key={r+'-'+c} x={282 + c * 34} y={150 + r * 42} width="18" height="24" rx="3" opacity={((r + c + hash(seed)) % 3) ? .9 : .35} />))}</g>
+      <path d="M340 52h30v30h30v30h-30v30h-30v-30h-30V82h30z" fill="#0e7c86" />
+      <path d="M0 332 Q160 300 320 326 T640 318 V360 H0z" fill="rgba(11,53,86,.14)" />
+      {label && <text x="320" y="322" textAnchor="middle" fill="#0b3556" fontFamily="Fraunces,Georgia,serif" fontSize="27" fontWeight="650">{label}</text>}
     </svg>
   );
 }
@@ -74,10 +74,10 @@ export function Avatar({ name, size = 96 }) {
     <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label={name}>
       <defs><linearGradient id={'av' + hash(name)} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
       <rect width="120" height="120" fill={`url(#av${hash(name)})`} />
-      <circle cx="60" cy="46" r="21" fill="rgba(255,255,255,.88)" />
-      <path d="M22 112c5-24 20-34 38-34s33 10 38 34z" fill="rgba(255,255,255,.88)" />
-      <path d="M48 84h24l-4 28H52z" fill="#e8b34b" opacity=".9" />
-      <text x="60" y="24" textAnchor="middle" fill="#ffd98a" fontSize="15" fontWeight="800" fontFamily="Inter,sans-serif">{initials}</text>
+      <circle cx="60" cy="46" r="21" fill="#0b3556" opacity=".82" />
+      <path d="M22 112c5-24 20-34 38-34s33 10 38 34z" fill="#0b3556" opacity=".82" />
+      <path d="M48 84h24l-4 28H52z" fill="#0e7c86" />
+      <text x="60" y="24" textAnchor="middle" fill="#0a5f68" fontSize="15" fontWeight="800" fontFamily="Inter,sans-serif">{initials}</text>
     </svg>
   );
 }
@@ -85,7 +85,7 @@ export const SectionHead = ({ eyebrow, title, lead }) => (
   <div className="section-head"><div className="eyebrow">{eyebrow}</div><h2>{title}</h2>{lead && <p className="lead">{lead}</p>}</div>
 );
 export const PageHero = ({ eyebrow, title, lead }) => (
-  <section className="page-hero"><div className="wrap reveal"><div className="eyebrow" style={{ color: '#ffd98a' }}>{eyebrow}</div><h1 style={{ margin: '14px 0 12px' }}>{title}</h1>{lead && <p className="lead">{lead}</p>}</div></section>
+  <section className="page-hero"><div className="wrap reveal"><div className="eyebrow" >{eyebrow}</div><h1 style={{ margin: '14px 0 12px' }}>{title}</h1>{lead && <p className="lead">{lead}</p>}</div></section>
 );
 export function FaqList({ items }) {
   const [open, setOpen] = useState(0);
@@ -114,29 +114,158 @@ export const DeptCard = ({ d }) => (
   </article>
 );
 
-const LINKS = [['/', 'Home'], ['/departments', 'Departments'], ['/doctors', 'Doctors'], ['/lab-packages', 'Lab Packages'], ['/about', 'About'], ['/news', 'News'], ['/contact', 'Contact']];
+/* Shalamar-style navigation scene, mapped to DHMC real data:
+   top utility bar -> white header -> dropdown sub-menus + Departments mega-menu */
+export const DEPT_GROUPS = [
+  ['Medical Specialties', ['internal-medicine', 'cardiology', 'neurology', 'gastroenterology', 'nephrology', 'pulmonology', 'diabetes-endocrinology', 'dermatology', 'psychiatry', 'psychology', 'rheumatology', 'clinical-hematology', 'infectious-disease-critical-care', 'medical-oncology', 'primary-care', 'clinical-nutrition']],
+  ['Surgical Specialties', ['general-advanced-laparoscopic-surgery', 'cardiovascular-thoracic-surgery', 'neuro-surgery', 'orthopaedic-trauma-surgery', 'spine-surgery', 'plastic-reconstructive-surgery', 'dental-surgery', 'oral-maxillofacial-surgery', 'ophthalmology', 'ear-nose-throat-ent', 'urology', 'hepatobiliary-liver-transplant-surgery', 'kidney-transplant', 'surgical-oncology', 'robotic-surgery']],
+  ['Women, Children & Allied', ['obstetrics-gynecology', 'women-s-health', 'pediatrics', 'physiotherapy', 'audiology', 'speech-therapy', 'interventional-pain-management', 'pain-regenerative-medicine']],
+  ['Diagnostics, Centres & Support', ['emergency-care', 'cancer-center', 'oncology', 'radiology-diagnostic-imaging', 'interventional-radiology', 'surgical-radiology', 'diagnostics-laboratory-dhmc-lab', 'anesthesia']],
+];
+const MENUS = [
+  { label: 'About Us', items: [
+    ['Our story, mission & vision', '/about', 'Serving Lahore since 2000'],
+    ['Facilities under one roof', '/about#facilities', 'ICU, theatres, wards, pharmacy & more'],
+    ['Quality & safety', '/about#quality', 'Board-certified doctors, continuous improvement'],
+    ['Farooq Hospital Group', '/about#group', 'Ownership & leadership since May 2024'],
+    ['Contact & directions', '/contact', 'Canal Bank, Johar Town, Lahore'],
+  ] },
+  { label: 'Departments', mega: true },
+  { label: 'Services & Facilities', wide: true, groups: [
+    ['Critical care & in-patient', [
+      ['Emergency & Ambulance', '/emergency'], ['ICU, CCU & PICU', '/about#facilities'],
+      ['Dialysis Centre', '/departments/nephrology'], ['Robotic Surgery', '/departments/robotic-surgery'],
+      ['Cancer Center', '/departments/cancer-center'],
+    ]],
+    ['Diagnostics & imaging', [
+      ['Radiology & Diagnostic Imaging', '/departments/radiology-diagnostic-imaging'],
+      ['Lab Health Packages', '/lab-packages'],
+      ['Diagnostics & Laboratory', '/departments/diagnostics-laboratory-dhmc-lab'],
+      ['640-Slice Cardiac CT & PET CT', '/about#facilities'],
+    ]],
+    ['Patient services', [
+      ['Book Appointment', '/book'], ['Patient Portal', '/portal'],
+      ['Emergency & Ambulance', '/emergency'], ['News & Health Articles', '/news'],
+      ['FAQs', '/news#faqs'],
+    ]],
+  ] },
+  { label: 'Doctors', alignRight: true, items: [
+    ['Find a doctor', '/doctors', 'Search 132 consultants by name or specialty'],
+    ['Consultants by department', '/departments', 'Browse every department and its doctors'],
+    ['Book appointment', '/book', 'Request a consultant visit'],
+    ['Patient Portal', '/portal', 'Track your appointment requests'],
+  ] },
+  { label: 'Patient Services', alignRight: true, items: [
+    ['Book appointment', '/book', 'Department → doctor → date & time'],
+    ['Patient Portal', '/portal', 'Appointments, messages & settings'],
+    ['Lab packages & home sampling', '/lab-packages', 'Screening panels for the whole family'],
+    ['Emergency & ambulance', '/emergency', '24/7 · ALS / BLS across Lahore'],
+    ['FAQs', '/news#faqs', 'Common patient questions'],
+    ['Contact us', '/contact', 'Phones, email & directions'],
+  ] },
+];
+const Logo = ({ light = false }) => (
+  <Link className="logo" to="/">
+    <span className="logo-mark"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#fff" /></svg></span>
+    <span><b style={light ? { color: '#fff' } : undefined}>Doctors Hospital</b>
+    <small style={light ? { color: '#9db9cf' } : undefined}>&amp; Medical Centre · Lahore</small></span>
+  </Link>
+);
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState('');
+  const [mOpen, setMOpen] = useState('');
+  const { departments } = useStore();
+  const bySlug = Object.fromEntries(departments.map(d => [d.slug, d]));
+  const closeAll = () => { setOpen(false); setOpenMenu(''); setMOpen(''); };
+  useEffect(() => {
+    const onKey = e => { if (e.key === 'Escape') closeAll(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+  const deptGroups = DEPT_GROUPS.map(([title, slugs]) => [title, slugs.map(s => bySlug[s]).filter(Boolean)]);
   return <>
     <div className="topbar"><div className="wrap">
       <a className="emg" href={HOSPITAL.phoneHref}><Icon name="phone" size={15} /> 24/7 Emergency&nbsp;{HOSPITAL.phone}</a>
       <a className="hide-m" href={`mailto:${HOSPITAL.email}`}><Icon name="mail" size={15} /> {HOSPITAL.email}</a>
       <span className="hide-m" style={{ display: 'inline-flex', gap: 7, alignItems: 'center' }}><Icon name="pin" size={15} /> Canal Bank, Johar Town, Lahore</span>
       <span className="sp" />
-      <Link to="/portal">Patient Portal</Link><Link className="hide-m" to="/admin">Admin</Link><Link className="hide-m" to="/emergency">Emergency</Link>
+      <Link className="util" to="/portal">Patient Portal</Link>
+      <Link className="util hide-m" to="/emergency">Emergency</Link>
+      <Link className="util hide-m" to="/admin">Admin</Link>
     </div></div>
     <header className="nav"><div className="wrap">
-      <Link className="logo" to="/">
-        <span className="logo-mark"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#e8b34b" /></svg></span>
-        <span><b>Doctors Hospital</b><small>&amp; Medical Centre · Lahore</small></span>
-      </Link>
-      <nav className="nav-links">{LINKS.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => isActive ? 'active' : ''}>{label}</NavLink>)}</nav>
-      <Link className="btn btn-gold" to="/book" style={{ marginLeft: 8 }}><Icon name="cal" size={18} /> Book appointment</Link>
-      <button className="burger" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? '✕' : '☰'}</button>
+      <Logo />
+      <nav className="nav-links" aria-label="Main">
+        <span className="nav-item"><NavLink to="/" end className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>Home</NavLink></span>
+        {MENUS.map(menu => (
+          <span className={`nav-item ${menu.mega ? 'mega-item' : ''} ${openMenu === menu.label ? 'open' : ''}`} key={menu.label}>
+            <button type="button" className="nav-link" aria-haspopup="true" aria-expanded={openMenu === menu.label}
+              onClick={() => setOpenMenu(openMenu === menu.label ? '' : menu.label)}>
+              {menu.label} <span className="chev">▾</span>
+            </button>
+            {menu.mega ? (
+              <div className="mega" role="menu" aria-label="Departments">
+                <div className="mega-grid">
+                  {deptGroups.map(([title, depts]) => (
+                    <div key={title}><h5>{title}</h5>
+                      {depts.map(d => <Link key={d.slug} to={`/departments/${d.slug}`} onClick={closeAll}>{d.name}</Link>)}
+                    </div>))}
+                </div>
+                <div className="mega-foot">
+                  <p><b>{departments.length} departments</b> · 200+ specialities &amp; sub-specialties under one roof.</p>
+                  <span style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                    <Link className="btn btn-ghost btn-sm" to="/departments" onClick={closeAll}>All departments</Link>
+                    <Link className="btn btn-gold btn-sm" to="/book" onClick={closeAll}><Icon name="cal" size={16} /> Book appointment</Link>
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <div className={`drop ${menu.alignRight ? 'drop-right' : ''}`} role="menu" aria-label={menu.label} style={menu.wide ? { minWidth: 340 } : undefined}>
+                {menu.groups ? menu.groups.map(([title, items]) => (
+                  <div key={title}><div className="drop-head">{title}</div>
+                    {items.map(([label, to]) => <Link key={title + label} to={to} onClick={closeAll}>{label}</Link>)}
+                  </div>
+                )) : menu.items.map(([label, to, sub]) => (
+                  <Link key={label} to={to} onClick={closeAll}>{label}{sub && <small>{sub}</small>}</Link>
+                ))}
+              </div>
+            )}
+          </span>
+        ))}
+        <span className="nav-item"><NavLink to="/news" className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>News</NavLink></span>
+        <span className="nav-item"><NavLink to="/contact" className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>Contact</NavLink></span>
+      </nav>
+      <Link className="btn btn-gold" to="/book"><Icon name="cal" size={18} /> Book appointment</Link>
+      <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? '✕' : '☰'}</button>
     </div>
     <div className={`mobile-menu wrap ${open ? 'open' : ''}`}>
-      {[...LINKS, ['/book', 'Book appointment'], ['/portal', 'Patient Portal'], ['/emergency', 'Emergency & Ambulance']].map(([to, label]) =>
-        <Link key={to} to={to} onClick={() => setOpen(false)}>{label}</Link>)}
+      <div className="m-acc"><Link className="m-top" to="/" onClick={closeAll}>Home</Link></div>
+      {MENUS.map(menu => (
+        <div className={`m-acc ${mOpen === menu.label ? 'open' : ''}`} key={menu.label}>
+          <button type="button" aria-expanded={mOpen === menu.label} onClick={() => setMOpen(mOpen === menu.label ? '' : menu.label)}>
+            {menu.label} <span className="chev">▾</span>
+          </button>
+          {mOpen === menu.label && <div className="m-sub">
+            {menu.mega ? <>
+              {deptGroups.map(([title, depts]) => (
+                <div key={title}><h6>{title}</h6>
+                  {depts.map(d => <Link key={d.slug} to={`/departments/${d.slug}`} onClick={closeAll}>{d.name}</Link>)}
+                </div>))}
+              <h6>Departments</h6>
+              <Link to="/departments" onClick={closeAll}>All departments</Link>
+            </> : menu.groups ? menu.groups.map(([title, items]) => (
+              <div key={title}><h6>{title}</h6>
+                {items.map(([label, to]) => <Link key={title + label} to={to} onClick={closeAll}>{label}</Link>)}
+              </div>
+            )) : menu.items.map(([label, to]) => <Link key={label} to={to} onClick={closeAll}>{label}</Link>)}
+          </div>}
+        </div>
+      ))}
+      <div className="m-acc"><Link className="m-top" to="/news" onClick={closeAll}>News &amp; Health Articles</Link></div>
+      <div className="m-acc"><Link className="m-top" to="/contact" onClick={closeAll}>Contact</Link></div>
+      <div className="m-acc"><Link className="m-top" to="/portal" onClick={closeAll}>Patient Portal</Link></div>
+      <Link className="btn btn-gold" to="/book" onClick={closeAll} style={{ width: '100%', marginTop: 16 }}><Icon name="cal" size={18} /> Book appointment</Link>
     </div></header>
   </>;
 }
@@ -144,15 +273,15 @@ export function Footer() {
   return <footer><div className="wrap">
     <div className="cols">
       <div>
-        <div className="logo" style={{ marginBottom: 16 }}><span className="logo-mark"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#e8b34b" /></svg></span>
-        <span><b style={{ color: '#fff' }}>Doctors Hospital</b><small style={{ color: '#9db8ad' }}>&amp; Medical Centre · Lahore</small></span></div>
+        <div style={{ marginBottom: 16 }}><Logo light /></div>
         <p>Accessible, innovative, all-rounded medical care at par with international standards — serving Lahore since 2000.</p>
         <p><Icon name="pin" size={16} /> {HOSPITAL.address}</p>
         <p><Icon name="phone" size={16} /> {HOSPITAL.phone} · 042-35302701-14<br /><Icon name="mail" size={16} /> {HOSPITAL.email}</p>
       </div>
-      <div><h4>Important links</h4><Link to="/about">About DHMC</Link><Link to="/departments">Departments</Link><Link to="/doctors">Find a doctor</Link><Link to="/emergency">Emergency &amp; ambulance</Link><Link to="/news">News &amp; health articles</Link></div>
-      <div><h4>Quick links</h4><Link to="/book">Book appointment</Link><Link to="/portal">Patient portal</Link><Link to="/lab-packages">Lab health packages</Link><Link to="/contact">Contact &amp; directions</Link><Link to="/admin">Hospital admin (demo)</Link></div>
-      <div><h4>Emergency</h4><p>Our emergency department, pharmacy and ambulance service are open round the clock.</p>
+      <div><h4>Important links</h4><Link to="/about">About DHMC</Link><Link to="/about#facilities">Facilities</Link><Link to="/departments">Clinical departments</Link><Link to="/doctors">Find a doctor</Link><Link to="/news">News &amp; health articles</Link></div>
+      <div><h4>Quick links</h4><Link to="/book">Book appointment</Link><Link to="/portal">Patient portal</Link><Link to="/lab-packages">Lab health packages</Link><Link to="/emergency">Emergency &amp; ambulance</Link><Link to="/contact">Contact &amp; directions</Link></div>
+      <div><h4>Patient services</h4><Link to="/book">Request an appointment</Link><Link to="/portal">Track my requests</Link><Link to="/lab-packages">Home sampling</Link><Link to="/news#faqs">FAQs</Link><Link to="/admin">Hospital admin (demo)</Link></div>
+      <div><h4>24/7 Emergency</h4><p>Our emergency department, pharmacy and ambulance service are open round the clock.</p>
         <a className="btn btn-gold" href={HOSPITAL.phoneHref} style={{ marginTop: 8 }}><Icon name="phone" size={18} /> {HOSPITAL.phone}</a>
         <p style={{ fontSize: '.88rem' }}>Robotic surgery: {HOSPITAL.roboticPhone}</p></div>
     </div>

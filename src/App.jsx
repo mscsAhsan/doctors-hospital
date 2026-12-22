@@ -16,8 +16,11 @@ const News = lazy(() => import('./pages/Misc').then(m => ({ default: m.News })))
 const Contact = lazy(() => import('./pages/Misc').then(m => ({ default: m.Contact })));
 const NotFound = lazy(() => import('./pages/Misc').then(m => ({ default: m.NotFound })));
 export default function App() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) { const t = setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' }), 120); return () => clearTimeout(t); }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return <>
     <Header />
     <main><Suspense fallback={<div className="wrap" style={{ padding: '80px 0' }}><p className="lead">Loading…</p></div>}>

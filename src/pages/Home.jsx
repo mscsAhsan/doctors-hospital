@@ -55,10 +55,10 @@ export default function Home() {
     <section className="section band"><div className="wrap">
       <div className="head-row">
         <SectionHead eyebrow="Advanced services & facilities" title={<>Critical care and comfort, <em>round the clock</em></>} />
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>{MORE_STATS.map(s => <span className="chip" key={s.label} style={{ background: 'rgba(255,255,255,.12)', color: '#ffd98a' }}><b>{s.value}</b> {s.label}</span>)}</div>
+        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>{MORE_STATS.map(s => <span className="chip" key={s.label} style={{ background: '#fff', border: '1px solid var(--line)' }}><b>{s.value}</b> {s.label}</span>)}</div>
       </div>
       <div className="grid3">{FACILITIES.slice(0, 6).map(f => (
-        <article className="card" key={f.name}><div className="qicon" style={{ background: 'rgba(232,179,75,.2)', color: '#ffd98a' }}><Icon name={deptIcon(f.name)} /></div>
+        <article className="card" key={f.name}><div className="qicon"><Icon name={deptIcon(f.name)} /></div>
         <h3>{f.name}</h3><p>{f.summary}</p></article>))}
       </div>
     </div></section>

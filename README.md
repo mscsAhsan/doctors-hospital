@@ -2,9 +2,14 @@
 
 React + Vite website for Doctors Hospital & Medical Centre, Lahore, built from the
 hospital's own published data (uploaded HTTrack mirror of doctorshospital.com.pk +
-live homepage). Layout inspired by Shalamar Hospital's site structure (top bar,
-serif-italic section headlines, stat row, centres of excellence, consultants,
-patient-portal section, rich footer) with DHMC's own branding and data.
+live homepage). Layout follows Shalamar Hospital's navigation scene closely (top utility bar,
+white header, dropdown sub-menus, Departments mega-menu grouping all 47 DHMC
+departments, Services & Facilities grouped Critical care / Diagnostics /
+Patient services, Doctors and Patient Services sub-menus, prominent Book
+Appointment CTA, serif-italic section headlines, stat row, centres of
+excellence, consultants, patient-portal section, rich footer columns) on a
+white background with a professional navy (#0B3556) + teal (#0E7C86) palette.
+DHMC's own branding and real data only — no Shalamar content or assets.
 
 ## Run
 ```bash
