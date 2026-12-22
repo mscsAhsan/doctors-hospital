@@ -1,0 +1,1733 @@
+{
+  "hospital": {
+    "name": "Doctors Hospital & Medical Centre (DHMC), Lahore",
+    "tagline": "The Leading Healthcare Provider in Pakistan",
+    "address": "152-G/1, Canal Bank, Johar Town, Lahore 54590, Pakistan",
+    "phones": [
+      "042 111 223 377",
+      "042-35302701-14",
+      "0329-1223377 (Robotic Surgery / Pain & Regenerative Medicine appointments)",
+      "0316 4633 637 (Lab home sampling)",
+      "042-35298140 / 042-35298141 (MRI)",
+      "0330 0600400 / 0322 3333143 (PET CT)"
+    ],
+    "email": "info@dhmc.com.pk",
+    "hours": "Open 24 hours, 7 days a week (hospital timing 24 x 7; emergency and pharmacy 24/7)",
+    "established": "2000",
+    "beds": "175+ bed hospital (homepage stats/footer) — CONFLICT: who-are-we/homepage intro states 250-bed; see conflicts",
+    "stats": [
+      {
+        "label": "Patients Treated",
+        "value": "2,000,000+"
+      },
+      {
+        "label": "Surgeries Performed",
+        "value": "100,000+"
+      },
+      {
+        "label": "Bypasses Performed",
+        "value": "18,000+"
+      },
+      {
+        "label": "Medical Specialities & Sub-Specialties Offered",
+        "value": "200+"
+      },
+      {
+        "label": "Bed Hospital",
+        "value": "175+ (250-bed stated elsewhere; see conflicts)"
+      },
+      {
+        "label": "Serving patients since",
+        "value": "2000 (more than 2 decades)"
+      }
+    ],
+    "about": [
+      "Doctors Hospital & Medical Centre (DHMC) in Johar Town, Lahore, is a tertiary-care multi-specialty hospital with sub-specialised medical, surgical, obstetrics & gynaecology and paediatric departments, supported by anaesthesia, radiology and laboratory services.",
+      "DHMC began services in 2000, founded by leading medical specialists based in the United States who returned to Pakistan; the idea originated at a retreat in Pennsylvania. Its stated aim is accessible, cost-efficient care with health equity for all Pakistanis.",
+      "The hospital emphasises American & British Board-Certified doctors, trained nurses and paramedical staff, continuous quality improvement, and investment in new health technology — including 5G robotic surgery, a 640-slice cardiac CT, PET CT and advanced MRI.",
+      "Since May 2024, Doctors Hospital & Medical Center has been owned and operated by Farooq Hospitals as part of the Farooq Hospital Group, under the same ownership, management and corporate leadership.",
+      "Mission: accessible, innovative, all-rounded medical care at par with international standards. Vision: the highest level of healthcare delivery in Pakistan, advancing technology while practising compassion. Values: excellence, compassion, integrity, trust and transparency."
+    ]
+  },
+  "departments": [
+    {
+      "name": "Emergency Care",
+      "slug": "emergency-care",
+      "summary": "24/7 consultant-covered emergency department for urgent medical and surgical crises.",
+      "services": [
+        "General surgery, cardiology, neurology, pulmonary, gastroenterology, orthopedics, urology, obstetrics/gynaecology and psychiatry emergency care",
+        "24/7 ambulance and rapid response",
+        "Emergency extension 271 via 92-42-35302701-14"
+      ]
+    },
+    {
+      "name": "Anesthesia",
+      "slug": "anesthesia",
+      "summary": "Anaesthesia support aimed at safe, painless procedures.",
+      "services": []
+    },
+    {
+      "name": "Dermatology",
+      "slug": "dermatology",
+      "summary": "Skin-health treatment.",
+      "services": []
+    },
+    {
+      "name": "Cardiology",
+      "slug": "cardiology",
+      "summary": "Advanced treatment of heart disease, within Heart & Vascular Services.",
+      "services": [
+        "Preventive cardiology",
+        "Cardiac diagnostics",
+        "Cardiac interventions",
+        "Heart failure and transplant care",
+        "Cardiac rehabilitation"
+      ]
+    },
+    {
+      "name": "Infectious Disease & Critical Care",
+      "slug": "infectious-disease-critical-care",
+      "summary": "Management of life-threatening illness and infections.",
+      "services": [
+        "Medical, surgical, cardiac (CCU), pediatric (PICU), neonatal (NICU) and neuro critical care"
+      ]
+    },
+    {
+      "name": "Interventional Radiology",
+      "slug": "interventional-radiology",
+      "summary": "Minimally invasive, image-guided procedures.",
+      "services": [
+        "Angiography and stenting",
+        "Pain-management interventions",
+        "Oncological interventions",
+        "Advanced imaging-guided treatment"
+      ]
+    },
+    {
+      "name": "Neurology",
+      "slug": "neurology",
+      "summary": "Treatment of nervous-system disorders.",
+      "services": []
+    },
+    {
+      "name": "Physiotherapy",
+      "slug": "physiotherapy",
+      "summary": "Targeted physical rehabilitation.",
+      "services": []
+    },
+    {
+      "name": "Audiology",
+      "slug": "audiology",
+      "summary": "Hearing-loss assessment and management.",
+      "services": []
+    },
+    {
+      "name": "Clinical Hematology",
+      "slug": "clinical-hematology",
+      "summary": "Diagnosis and treatment of blood disorders.",
+      "services": []
+    },
+    {
+      "name": "Diabetes & Endocrinology",
+      "slug": "diabetes-endocrinology",
+      "summary": "Management of diabetes and hormonal imbalance.",
+      "services": []
+    },
+    {
+      "name": "Gastroenterology",
+      "slug": "gastroenterology",
+      "summary": "Care for digestive-system, liver and pancreas disorders.",
+      "services": [
+        "Preventive care",
+        "Diagnostic imaging",
+        "Minimally invasive procedures",
+        "Advanced surgical care",
+        "Liver and pancreas care",
+        "Gut-disorder management"
+      ]
+    },
+    {
+      "name": "Internal Medicine",
+      "slug": "internal-medicine",
+      "summary": "Comprehensive non-surgical medical care for adults.",
+      "services": []
+    },
+    {
+      "name": "Medical Oncology",
+      "slug": "medical-oncology",
+      "summary": "Medical (non-surgical) cancer treatment.",
+      "services": []
+    },
+    {
+      "name": "Psychiatry",
+      "slug": "psychiatry",
+      "summary": "Personalised mental-health treatment, including emergency psychiatric care.",
+      "services": []
+    },
+    {
+      "name": "Rheumatology",
+      "slug": "rheumatology",
+      "summary": "Joint and connective-tissue disorder care.",
+      "services": []
+    },
+    {
+      "name": "Clinical Nutrition",
+      "slug": "clinical-nutrition",
+      "summary": "Tailored dietary and nutritional management.",
+      "services": []
+    },
+    {
+      "name": "Oncology",
+      "slug": "oncology",
+      "summary": "Cancer diagnosis and treatment through the Cancer Center.",
+      "services": [
+        "Personalised, evidence-based treatment plans",
+        "Chemotherapy in 14 private infusion suites (Cancer Center, opened Nov 2014)",
+        "Supportive counselling and rehabilitation",
+        "Pain management"
+      ]
+    },
+    {
+      "name": "Interventional Pain Management",
+      "slug": "interventional-pain-management",
+      "summary": "Image-guided treatment for acute and chronic pain; see Pain & Regenerative Medicine.",
+      "services": []
+    },
+    {
+      "name": "Nephrology",
+      "slug": "nephrology",
+      "summary": "Kidney-disease management, including the Dialysis Centre.",
+      "services": [
+        "Hemodialysis",
+        "Peritoneal dialysis support",
+        "Vascular access care",
+        "Emergency dialysis",
+        "Patient education"
+      ]
+    },
+    {
+      "name": "Pediatrics",
+      "slug": "pediatrics",
+      "summary": "Child health care from newborn to adolescence.",
+      "services": [
+        "Newborn and primary care",
+        "Neonatal and pediatric intensive care",
+        "Pediatric infectious care",
+        "Pediatric pulmonary care",
+        "Pediatric surgery",
+        "Pediatric oncology"
+      ]
+    },
+    {
+      "name": "Psychology",
+      "slug": "psychology",
+      "summary": "Behavioural and mental-health support.",
+      "services": []
+    },
+    {
+      "name": "Speech Therapy",
+      "slug": "speech-therapy",
+      "summary": "Speech and language disorder management.",
+      "services": []
+    },
+    {
+      "name": "Pulmonology",
+      "slug": "pulmonology",
+      "summary": "Lung and respiratory-system disorder care.",
+      "services": []
+    },
+    {
+      "name": "Cardiovascular & Thoracic Surgery",
+      "slug": "cardiovascular-thoracic-surgery",
+      "summary": "Heart, vascular and chest surgery.",
+      "services": [
+        "Cardiovascular surgery",
+        "Cardiac and vascular surgical care"
+      ]
+    },
+    {
+      "name": "Dental Surgery",
+      "slug": "dental-surgery",
+      "summary": "Advanced dental care, including orthodontics.",
+      "services": []
+    },
+    {
+      "name": "Ear, Nose & Throat (ENT)",
+      "slug": "ear-nose-throat-ent",
+      "summary": "Comprehensive ENT treatment.",
+      "services": []
+    },
+    {
+      "name": "General & Advanced Laparoscopic Surgery",
+      "slug": "general-advanced-laparoscopic-surgery",
+      "summary": "Minimally invasive laparoscopic and general surgery for adults and children.",
+      "services": [
+        "Advanced laparoscopy",
+        "Pediatric and adult general surgery"
+      ]
+    },
+    {
+      "name": "Hepatobiliary & Liver Transplant Surgery",
+      "slug": "hepatobiliary-liver-transplant-surgery",
+      "summary": "Liver, bile-duct and liver-transplant surgery.",
+      "services": []
+    },
+    {
+      "name": "Kidney Transplant",
+      "slug": "kidney-transplant",
+      "summary": "Kidney transplantation service.",
+      "services": []
+    },
+    {
+      "name": "Oral & Maxillofacial Surgery",
+      "slug": "oral-maxillofacial-surgery",
+      "summary": "Surgery of the mouth, jaw and face.",
+      "services": []
+    },
+    {
+      "name": "Ophthalmology",
+      "slug": "ophthalmology",
+      "summary": "Eye care and surgery.",
+      "services": []
+    },
+    {
+      "name": "Surgical Radiology",
+      "slug": "surgical-radiology",
+      "summary": "Radiology services supporting surgical care.",
+      "services": []
+    },
+    {
+      "name": "Neuro Surgery",
+      "slug": "neuro-surgery",
+      "summary": "Brain and spine surgery, including pediatric neurosurgery.",
+      "services": []
+    },
+    {
+      "name": "Orthopaedic & Trauma Surgery",
+      "slug": "orthopaedic-trauma-surgery",
+      "summary": "Bone, joint and trauma surgery, including pediatric orthopaedics and hand surgery.",
+      "services": [
+        "Orthopedic surgery",
+        "Sports medicine",
+        "Physical therapy",
+        "Pain management"
+      ]
+    },
+    {
+      "name": "Plastic & Reconstructive Surgery",
+      "slug": "plastic-reconstructive-surgery",
+      "summary": "Plastic, reconstructive and cosmetic surgery.",
+      "services": []
+    },
+    {
+      "name": "Spine Surgery",
+      "slug": "spine-surgery",
+      "summary": "Surgical spine care within Spine & Ortho.",
+      "services": [
+        "Spine care",
+        "Advanced imaging"
+      ]
+    },
+    {
+      "name": "Surgical Oncology",
+      "slug": "surgical-oncology",
+      "summary": "Surgical cancer treatment, including gynaecologic oncology.",
+      "services": []
+    },
+    {
+      "name": "Obstetrics & Gynecology",
+      "slug": "obstetrics-gynecology",
+      "summary": "Women's health, pregnancy, childbirth and gynaecologic care.",
+      "services": [
+        "Antenatal and postnatal care",
+        "Pregnancy and childbirth (NVD and C-section)",
+        "High-risk pregnancy management",
+        "Gynecologic oncology",
+        "Laparoscopy and hysteroscopy",
+        "Fertility and reproductive health",
+        "Family planning and contraception",
+        "Urogynecology",
+        "Preventive women's screening"
+      ]
+    },
+    {
+      "name": "Urology",
+      "slug": "urology",
+      "summary": "Urinary-tract and male reproductive care, including andrology.",
+      "services": []
+    },
+    {
+      "name": "Cancer Center",
+      "slug": "cancer-center",
+      "summary": "Purpose-built cancer facility opened in November 2014 with 14 private chemotherapy infusion suites.",
+      "services": [
+        "Chemotherapy administration by trained nurses and pharmacist",
+        "Personalised cancer care",
+        "Supportive counselling",
+        "Pain management"
+      ]
+    },
+    {
+      "name": "Primary Care",
+      "slug": "primary-care",
+      "summary": "Comprehensive, personalised primary care for adults and children.",
+      "services": [
+        "Wellness and preventive care",
+        "Annual checkups and screenings",
+        "Health counselling",
+        "Chronic-condition management",
+        "Acute care",
+        "Immunizations"
+      ]
+    },
+    {
+      "name": "Robotic Surgery",
+      "slug": "robotic-surgery",
+      "summary": "5G robotic-assisted (Toumbai system) minimally invasive surgery with internationally trained surgeons; appointment line 0329-1223377.",
+      "services": [
+        "Urology (prostate, kidney, bladder)",
+        "Gynecology (hysterectomy, endometriosis, fibroids)",
+        "General surgery (hernia, gallbladder, colorectal)",
+        "Oncology surgery",
+        "Thoracic surgery",
+        "Pediatric robotic surgery"
+      ]
+    },
+    {
+      "name": "Pain & Regenerative Medicine",
+      "slug": "pain-regenerative-medicine",
+      "summary": "Centre for non-surgical pain relief, spine care and regenerative therapies; appointment line 0329-1223377.",
+      "services": [
+        "Image-guided spine interventions (epidural, facet, nerve-root blocks, radiofrequency ablation)",
+        "Nerve blocks for abdominal, pelvic, cancer and complex pain",
+        "Joint interventions (PRP, hyaluronic acid, steroid, genicular blocks)",
+        "Regenerative medicine: PRP, growth-factor, exosome and IV detox therapy",
+        "Chronic pelvic, abdominal and post-surgical pain care"
+      ]
+    },
+    {
+      "name": "Diagnostics & Laboratory (DHMC Lab)",
+      "slug": "diagnostics-laboratory-dhmc-lab",
+      "summary": "PHC-registered pathology laboratory with ISO 15189:2012 accreditation by PNAC; home sampling on 0316 4633 637.",
+      "services": [
+        "Biochemistry",
+        "Clinical pathology",
+        "Haematology and blood bank",
+        "Molecular biology",
+        "Histopathology",
+        "Immunology",
+        "Microbiology",
+        "Serology",
+        "Home sample collection"
+      ]
+    },
+    {
+      "name": "Radiology & Diagnostic Imaging",
+      "slug": "radiology-diagnostic-imaging",
+      "summary": "Advanced imaging including Punjab's first 640-slice cardiac CT in a private hospital, 1.5T wide-bore and open MRI, and PET CT.",
+      "services": [
+        "MRI (1.5 Tesla wide-bore, open, cardiac, breast, anaesthesia-supported)",
+        "CT scan and CT angiography",
+        "640-slice cardiac CT",
+        "PET CT / nuclear medicine",
+        "Ultrasound",
+        "Digital X-ray",
+        "Mammography",
+        "Echocardiography and ETT"
+      ]
+    },
+    {
+      "name": "Women's Health",
+      "slug": "women-s-health",
+      "summary": "Care across all life stages, from antenatal care to menopause.",
+      "services": [
+        "Antenatal care",
+        "Sexual health",
+        "Gynecological oncology",
+        "Preconception and menopause care",
+        "High-risk pregnancy management",
+        "Family planning",
+        "Fertility treatment and preservation"
+      ]
+    }
+  ],
+  "doctors": [
+    {
+      "name": "Dr. A. Attiq Durani",
+      "specialty": "Consultant Orthopaedic Surgery — Orthopedic Surgery",
+      "qualifications": "MBBS",
+      "department": "Orthopedic Surgery",
+      "timings": "Mon–Fri 05:00 pm – 08:00 pm"
+    },
+    {
+      "name": "Dr. Abeera Mansoor",
+      "specialty": "Consultant Nephrologist & Internal Medicine — Nephrology",
+      "qualifications": "MBBS, DABIM, DABN",
+      "department": "Nephrology",
+      "timings": "Mon -Saturday07:00 pm – 09:00 pm; Mon -Saturday11:00 am – 05:00 pm"
+    },
+    {
+      "name": "Dr. Abu Bakar Siddiq",
+      "specialty": "Consultant Orthopaedic Surgeon — Orthopaedic Surgery",
+      "qualifications": "MBBS, MS Surgery",
+      "department": "Orthopaedic Surgery",
+      "timings": "Mon -Saturday07:00 pm – 09:00 pm; Mon -Saturday11:00 am– 02:00 pm"
+    },
+    {
+      "name": "Dr. Adeel Asgher Malik",
+      "specialty": "Consultant Interventional Radiology — Orthodontic Dental Surgery",
+      "qualifications": "BDS M Orth RCS Ed(UK), CHPE",
+      "department": "Orthodontic Dental Surgery",
+      "timings": "Mon–Sat 10:00 am – 06:00 pm"
+    },
+    {
+      "name": "Dr. Afsar Ali Bhatti",
+      "specialty": "Consultant General Surgeon — General & Laparoscopic Surgery",
+      "qualifications": "MBBS, FCPS",
+      "department": "General & Laparoscopic Surgery",
+      "timings": "Mon -Friday01:00 pm to 08:00 pm; Mon -Saturday09:00 am to 11:00 am"
+    },
+    {
+      "name": "Dr. Ahmed Tariq Malik",
+      "specialty": "Consultant Orthopaedic Surgery — Orthopedic Surgery",
+      "qualifications": "MBBS, FCPS",
+      "department": "Orthopedic Surgery",
+      "timings": "Mon–Fri 02:00 pm – 04:00 pm"
+    },
+    {
+      "name": "Dr. Ali Akbar",
+      "specialty": "Consultant General Surgeon — Cancer Specialist / Oncologist",
+      "qualifications": "MBBS, FCPS, FCPS",
+      "department": "Cancer Specialist / Oncologist",
+      "timings": "Mon–Sat 06:00 pm to 09:00 pm"
+    },
+    {
+      "name": "Dr. Ali Kazim",
+      "specialty": "Consultant Psychiatry — Psychiatry and Neurology",
+      "qualifications": "Diplomate American Board of Psychiatry and Neurology",
+      "department": "Psychiatry and Neurology",
+      "timings": "Mon–Sat 10:00 am – 06:00 pm"
+    },
+    {
+      "name": "Dr. Ali Raza",
+      "specialty": "Consultant Thoracic & Cardiovascular Surgeon — Cardiovascular & Thoracic Surgery",
+      "qualifications": "BSc, MBBS",
+      "department": "Cardiovascular & Thoracic Surgery",
+      "timings": ""
+    },
+    {
+      "name": "Dr. Ali Saqlain Haider",
+      "specialty": "Consultant Nephrologist — Physician ,Nephrologist and Transplant Specialist",
+      "qualifications": "MBBS, MRCP ( Ireland) FRCP",
+      "department": "Physician ,Nephrologist and Transplant Specialist",
+      "timings": "Mon 07:00 pm – 09:00 pm; Mon 10:30 AM- 12:30 PM; Tue 07:00 pm – 09:00 pm; Tue 10:30 AM- 12:30 PM; Wed 07:00 pm – 09:00 pm; Wed 10:30 AM- 12:30 PM; Thu 07:00 pm – 09:00 pm; Thu 10:30 AM- 12:30 PM; Fri 07:00 pm – 09:00 pm; Fri 10:30 AM- 12:30 PM; Sat 07:00 pm – 09:00 pm; Sat 10:30 AM- 12:30 PM"
+    },
+    {
+      "name": "Prof. Dr. Alia Bashir",
+      "specialty": "Consultant Gynecologist — Gynaecology, Obstetrics & Gynecology",
+      "qualifications": "MBBS, DGO, MCPS, MHPE, FCPS",
+      "department": "Gynaecology",
+      "timings": "Mon–Fri 06:00 pm - 09:00 pm"
+    },
+    {
+      "name": "Dr. Amer Ikram",
+      "specialty": "Consultant Neurologist — Neurology",
+      "qualifications": "MBBS, DABN",
+      "department": "Neurology",
+      "timings": "Mon–Fri 11:00 am – 05:00 pm"
+    },
+    {
+      "name": "Dr. Ammar Sarwar",
+      "specialty": "Consultant Interventional Radiologist",
+      "qualifications": "MBBS, DABR (USA)",
+      "department": "Consultant Interventional Radiologist",
+      "timings": ""
+    },
+    {
+      "name": "Dr. Anjum Habib Vohra",
+      "specialty": "Consultant Neurosurgeon — Neurosurgery",
+      "qualifications": "MBBS, FRCSEd",
+      "department": "Neurosurgery",
+      "timings": "Mon–Sat 04:00 pm – 06:00 pm"
+    },
+    {
+      "name": "Dr. Anwaar A. Khan",
+      "specialty": "Consultant Gastroenterologist — Gastroenterology",
+      "qualifications": "MBBS, DABG, DABIM",
+      "department": "Gastroenterology",
+      "timings": "Mon–Fri 11:00 am to 05:00 pm"
+    },
+    {
+      "name": "Dr. Armaghan Ahmed",
+      "specialty": "Consultant Pediatric and Neonatal Minimal Invasive and Robotic Pediatric Surgeon — Pediatric & Neonatal Laparoscopic Surgeon",
+      "qualifications": "MBBS, MS Pediatric Surgery (Gold Medalist), CHPE",
+      "department": "Pediatric & Neonatal Laparoscopic Surgeon",
+      "timings": "Mon–Sat 03:00 pm – 06:00 pm"
+    },
+    {
+      "name": "Dr. Asim Imtiaz",
+      "specialty": "Chief of Pathology",
+      "qualifications": "MBBS, M.Phil, CMT, FCPP",
+      "department": "Pathology & Laboratory",
+      "timings": ""
+    },
+    {
+      "name": "Dr. Asiya Sibtain",
+      "specialty": "Consultant Pain Medicine",
+      "qualifications": "MBBS",
+      "department": "Pain Medicine",
+      "timings": "Mon–Sat 09:00 am – 01:00 pm"
+    },
+    {
+      "name": "Dr. Asma Sarwat",
+      "specialty": "Consultant Gynecologist — Obstetrics & Gynecology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Obstetrics & Gynecology",
+      "timings": "Mon–Sat 1:00 pm - 09:00 pm"
+    },
+    {
+      "name": "Dr. Awais M",
+      "specialty": "Consultant Medicine — Internal Medicine (Endocrinology, Diabetology)",
+      "qualifications": "MBBS, DABIM, DABEDM",
+      "department": "Internal Medicine (Endocrinology, Diabetology)",
+      "timings": "Mon–Thu 12:00 pm - 3:00 pm; Sat 12:00 pm - 3:00 pm"
+    },
+    {
+      "name": "Dr. Azme Hussain Shah",
+      "specialty": "Consultant Urologist — Urology",
+      "qualifications": "FRCS (UK), FACS (USA)",
+      "department": "Urology",
+      "timings": "Mon–Sat 10:00 am – 01:00 pm"
+    },
+    {
+      "name": "Dr. Ch. Muhammad Kamran",
+      "specialty": "Consultant General Surgeon — General & Laparoscopic Surgery",
+      "qualifications": "MBBS, FCPS",
+      "department": "General & Laparoscopic Surgery",
+      "timings": "Mon–Sat 02:00 pm – 03:00 pm"
+    },
+    {
+      "name": "Dr. Dawood A. Khan",
+      "specialty": "Consultant Pain & Regenerative Medicine — Pain & Spine Physician – Regenerative Medicine Specialist",
+      "qualifications": "MBBS (Pb), MCPS Anaesthesiology",
+      "department": "Pain & Spine Physician – Regenerative Medicine Specialist",
+      "timings": "Mon–Fri 10:00 am – 04:00 pm"
+    },
+    {
+      "name": "Prof. Dr.Khurshid Ahmad Khan",
+      "specialty": "Consultant Medicine",
+      "qualifications": "MBBS, DABEDM, DABIM",
+      "department": "Medicine",
+      "timings": "Mon 05:00 pm – 09:00 pm; Tue 01:00 pm – 04:00 pm; Wed 05:00 pm – 09:00 pm; Thu 01:00 pm – 04:00 pm; Fri 05:00 pm – 09:00 pm; Sat 01:00 pm – 04:00 pm"
+    },
+    {
+      "name": "Dr. Durr I Chaman Khan",
+      "specialty": "Consultant General Laparoscopic Breast and perineal surgeon — General, Laparoscopic, Breast, perineal surgery",
+      "qualifications": "MBBS, FCPS,FACS(USA), MRCPSG( Glasgow)",
+      "department": "General, Laparoscopic, Breast, perineal surgery",
+      "timings": "Mon–Fri 7:00PM - 8:00PM"
+    },
+    {
+      "name": "Dr. Faisal Amin Baig",
+      "specialty": "Consultant Medicine — Internal Medicine",
+      "qualifications": "MBBS, FCPS",
+      "department": "Internal Medicine",
+      "timings": "Mon–Sat 05:00 pm - 08:00 pm"
+    },
+    {
+      "name": "Dr. Faisal Hanif",
+      "specialty": "Consultant Hepatobiliary & Liver Transplant Surgeon — Hepatobiliary & Liver Transplant Surgery",
+      "qualifications": "MBBS, MD, FCPS, FRCS Glasg, FRCSI, FRCS Gen Surg & Transplant, CCT UK",
+      "department": "Hepatobiliary & Liver Transplant Surgery",
+      "timings": "Mon 04:00 pm - 06:00 pm; Wed 04:00 pm - 06:00 pm; Fri 04:00 pm - 06:00 pm"
+    },
+    {
+      "name": "Dr. Faisal Hassan Zahid",
+      "specialty": "Consultant Physician and Pulmonologist — Speciality Pulmonology",
+      "qualifications": "MBBS, B.Sc, MCPS Medicine, FCPS Pulmonology",
+      "department": "Speciality Pulmonology",
+      "timings": "Mon–Sat 2:00 Pm – 05:00 pm"
+    },
+    {
+      "name": "Dr. Fareeha Sheikh",
+      "specialty": "Consultant Oncologist — Oncology, Medical Oncology",
+      "qualifications": "MBBS, FCPS (Internal Medicine), FCPS (Medical Oncology)",
+      "department": "Oncology",
+      "timings": "Mon–Fri 02:00 pm – 05:00 pm"
+    },
+    {
+      "name": "Prof. Dr. Fariha Farooq",
+      "specialty": "Consultant Gynecologist — Obstetrics & Gynecology",
+      "qualifications": "MBBS, FCPS (Obstetrics & Genecology)",
+      "department": "Obstetrics & Gynecology",
+      "timings": "Tue 11:00 am - 01:00 pm; Thu 11:00 am - 01:00 pm"
+    },
+    {
+      "name": "Dr. Farooq Rasool",
+      "specialty": "Consultant Radiologist — Radiology",
+      "qualifications": "MBBS, DMRD",
+      "department": "Radiology",
+      "timings": "Mon–Sat 10:00 am – 06:00 pm"
+    },
+    {
+      "name": "Dr. Farooq Tajammal Khan",
+      "specialty": "Consultant Plastic Surgeon — Plastic Surgery, Plastic & Reconstructive Surgery",
+      "qualifications": "MBBS, FRCS, FCPS",
+      "department": "Plastic Surgery",
+      "timings": "Mon–Sat 09:00 am – 09:00 pm"
+    },
+    {
+      "name": "Dr. Faryal Zafar",
+      "specialty": "Consultant Hematologist",
+      "qualifications": "MBBS, FCPS (Hematology)",
+      "department": "Pathology & Laboratory",
+      "timings": ""
+    },
+    {
+      "name": "Dr. Fowad Shahzad Warraich",
+      "specialty": "Consultant Nephrologist, Obesity & Diabetologist — Nephrology & Endocrinology, Internal Medicine & Diabetes",
+      "qualifications": "MBBS, MD, DABM, DABN, FACP",
+      "department": "Nephrology & Endocrinology",
+      "timings": "Tue 09:00 am – 02:00 pm; Thu 09:00 am – 02:00 pm; Sat 09:00 am – 02:00 pm"
+    },
+    {
+      "name": "Dr. Ghias Un Nabi Tayyab",
+      "specialty": "Consultant Gastroenterologist — Gastroenterology",
+      "qualifications": "MBBS, FCPS, MRCP",
+      "department": "Gastroenterology",
+      "timings": "Mon - Friday02:00 pm"
+    },
+    {
+      "name": "Dr. Ghulam Abbas",
+      "specialty": "Consultant Orthopaedic Surgeon — Orthopaedic Surgery, Orthopaedic & Spine Surgery",
+      "qualifications": "MBBS, FRCS",
+      "department": "Orthopaedic Surgery",
+      "timings": "Mon -Saturday06:00 pm – 09:00 pm; Mon -Saturday11:00 am – 02:00 pm"
+    },
+    {
+      "name": "Dr. Ghulam Mujtaba",
+      "specialty": "Consultant Pediatrician (listed among robotic surgeons)",
+      "qualifications": "",
+      "department": "Pediatrics",
+      "timings": ""
+    },
+    {
+      "name": "Dr. Gulraiz Zulfiqar",
+      "specialty": "Consultant Oral & Maxillofacial Surgeon — Oral & Maxillofacial Surgery",
+      "qualifications": "BDS, FCPS",
+      "department": "Oral & Maxillofacial Surgery",
+      "timings": "Mon–Sat 03:00 pm – 05:00 pm"
+    },
+    {
+      "name": "Dr. HASSAAN ZAHID",
+      "specialty": "Consultant Pediatric Neurosurgery — Neuro Surgery",
+      "qualifications": "MBBS, FCPS,CERTIFICATE IN HEALTH PROFESSIONS EDUCATION (CHPE)",
+      "department": "Neuro Surgery",
+      "timings": "Mon–Sat 2:00 Pm – 08:00 pm"
+    },
+    {
+      "name": "Dr. Hameed Tajammal Khan",
+      "specialty": "Consultant Nephrologist & Medicine — Nephrology & General Medicine",
+      "qualifications": "MBBS, FCPS, MRCP",
+      "department": "Nephrology & General Medicine",
+      "timings": "Mon–Sat 09:00 am – 09:00 pm"
+    },
+    {
+      "name": "Dr. Huma Arshad",
+      "specialty": "Consultant Gynecologist — Obstetrics & Gynecology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Obstetrics & Gynecology",
+      "timings": "Mon–Sat 12:00 pm - 02:00 pm"
+    },
+    {
+      "name": "Dr. Iftikhar Ali Shah",
+      "specialty": "Consultant Plastic Surgeon — Plastic Surgery, Plastic & Reconstructive Surgery",
+      "qualifications": "MBBS, FRCSEd, FRCS",
+      "department": "Plastic Surgery",
+      "timings": "Mon–Tue 11:00 am – 03:00 pm; Thu 11:00 am – 03:00 pm"
+    },
+    {
+      "name": "Dr. Ilyas Sadiq",
+      "specialty": "Consultant Vascular Surgeon — Vascular Surgery, Vascular & Endovascular Surgery",
+      "qualifications": "MBBS, FRCS, FRCS",
+      "department": "Vascular Surgery",
+      "timings": "Mon–Fri 05:00 pm – 09:00 pm; Sat 02:00 pm – 05:00 pm"
+    },
+    {
+      "name": "Dr. Imran Saeed",
+      "specialty": "Consultant Ear, Nose, Throat — ENT Surgery",
+      "qualifications": "MBBS, FCPS",
+      "department": "ENT Surgery",
+      "timings": "Mon–Sat 08:00 pm to 10:00 pm"
+    },
+    {
+      "name": "Dr. Imran Shahzad",
+      "specialty": "Consultant Plastic Surgeon — Plastic Surgery, Plastic & Reconstructive Surgery",
+      "qualifications": "MBBS, FCPS",
+      "department": "Plastic Surgery",
+      "timings": "Mon–Sat 07:00 pm – 09:00 pm"
+    },
+    {
+      "name": "Dr. Irfan Ahmad",
+      "specialty": "Consultant Nephrologist — Physician ,Nephrologist and Transplant Specialist",
+      "qualifications": "MBBS, MRCP ( Ireland) FRCP",
+      "department": "Physician ,Nephrologist and Transplant Specialist",
+      "timings": "Mon 08:00 pm – 10:00 pm; Mon 12 PM- 02:00 PM; Tue 08:00 pm – 10:00 pm; Tue 12 PM- 02:00 PM; Wed 08:00 pm – 10:00 pm; Wed 12 PM- 02:00 PM; Thu 08:00 pm – 10:00 pm; Thu 12 PM- 02:00 PM; Fri 08:00 pm – 10:00 pm; Fri–Sat 12 PM- 02:00 PM"
+    },
+    {
+      "name": "Dr. Irum Khayyam",
+      "specialty": "Consultant Gynecologist — Obstetrics & Gynecology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Obstetrics & Gynecology",
+      "timings": "Mon–Sat 10:00 am – 12:00 pm"
+    },
+    {
+      "name": "Dr. Jamshed Rahim",
+      "specialty": "Consultant Urologist",
+      "qualifications": "",
+      "department": "Urology",
+      "timings": ""
+    },
+    {
+      "name": "Dr. Javaid Asgher",
+      "specialty": "DHMC Chairman & Chief of Radiology",
+      "qualifications": "",
+      "department": "Radiology / Diagnostic Imaging",
+      "timings": "Mon–Sat 11:00 am to 05:00 pm; Sun Closed"
+    },
+    {
+      "name": "Dr. Kamran Butt",
+      "specialty": "Consultant Orthopaedic Surgeon — Orthopaedic Surgery, Orthopaedic Surgery & Sports Medicine",
+      "qualifications": "MBBS, FRCSI",
+      "department": "Orthopaedic Surgery",
+      "timings": "Mon–Sat 11:30 am – 02:00 pm"
+    },
+    {
+      "name": "Dr. Kashif Haroon",
+      "specialty": "Consultant Orthodontist — Orthodontic Dental Surgery",
+      "qualifications": "BDS M Orth RCS Ed(UK), CHPE",
+      "department": "Orthodontic Dental Surgery",
+      "timings": "Mon–Sat 6:00 pm – 09:00 pm"
+    },
+    {
+      "name": "Dr. Kausar Bano",
+      "specialty": "Consultant Oncologist — Oncology, Medical Oncology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Oncology",
+      "timings": "Mon–Fri 02:00 pm – 05:00 pm"
+    },
+    {
+      "name": "Dr. Khalid Abeer",
+      "specialty": "Emergency Director General",
+      "qualifications": "",
+      "department": "Emergency Care",
+      "timings": ""
+    },
+    {
+      "name": "Dr. Khalid Bashir",
+      "specialty": "Consultant Pain Medicine",
+      "qualifications": "MBBS, MCPS, FCPS",
+      "department": "Pain Medicine",
+      "timings": "Mon–Sat 11:00 am – 01:00 pm"
+    },
+    {
+      "name": "Dr. Khalid Hameed",
+      "specialty": "Consultant Cardiovascular & Thoracic Surgeon",
+      "qualifications": "MBBS, FRCSI",
+      "department": "Consultant Cardiovascular & Thoracic Surgeon",
+      "timings": "Mon–Fri 12:00 pm to 04:00 pm"
+    },
+    {
+      "name": "Dr. Khalid Hussain",
+      "specialty": "Consultant Orthopaedic Surgeon — Orthopaedic Surgery",
+      "qualifications": "MBB, MS Orthopaedic",
+      "department": "Orthopaedic Surgery",
+      "timings": "Mon–Sat 07:00 pm – 10:00 pm"
+    },
+    {
+      "name": "Prof. Dr. Khalid Mahmood",
+      "specialty": "Consultant Neuro surgeon — Neuro Surgery",
+      "qualifications": "MBBS,FRCS(Glas),FRCS(SN)Uk",
+      "department": "Neuro Surgery",
+      "timings": "Thu 06:30 pm – 08:30 pm; Sat 06:30 pm – 08:30 pm"
+    },
+    {
+      "name": "Dr. Khalid Masood",
+      "specialty": "Consultant Hand Surgeon",
+      "qualifications": "FEBHS, FCPS, MBBS, ICMT, CHPE, ADCMT",
+      "department": "Hand Surgeon",
+      "timings": "Mon–Sat 10:00 am – 06:00 pm"
+    },
+    {
+      "name": "Dr. Khizar Hayat",
+      "specialty": "Consultant Urologist — Urology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Urology",
+      "timings": "Mon–Sat 06:00 pm – 08:00 pm"
+    },
+    {
+      "name": "Dr. Khola Zeeshan",
+      "specialty": "Consultant Gynecologist — Obstetrics & Gynecology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Obstetrics & Gynecology",
+      "timings": "Mon–Sat 10:00 am - 12:00 pm"
+    },
+    {
+      "name": "Dr. Khurshid Alam",
+      "specialty": "Consultant Ear, Nose, Throat — ENT / Otolaryngology",
+      "qualifications": "MBBS, FRCS",
+      "department": "ENT / Otolaryngology",
+      "timings": "Mon–Sat 11:00 am to 03:00 pm"
+    },
+    {
+      "name": "Dr. Kiran Usman",
+      "specialty": "Consultant Obstetrician & Gynaecologist Laparoscopic Surgeon",
+      "qualifications": "MBBS, FCPS",
+      "department": "Obstetrician & Gynaecologist Laparoscopic Surgeon",
+      "timings": "Mon–Sat 03:30 pm to 05:30 pm"
+    },
+    {
+      "name": "Dr. Lala Rukh",
+      "specialty": "Consultant Radiologist — Radiology",
+      "qualifications": "MBBS",
+      "department": "Radiology",
+      "timings": "Mon–Sat 10:00 am – 06:00 pm"
+    },
+    {
+      "name": "Dr. Dr. Lala Rukh",
+      "specialty": "Consultant Radiologist — Radiology",
+      "qualifications": "MBBS",
+      "department": "Radiology",
+      "timings": "Mon–Sat 10:00 am – 06:00 pm"
+    },
+    {
+      "name": "Dr. Mansab Ali",
+      "specialty": "Consultant General Surgeon — General Surgery, Laparoscopic & Bariatric Surgery",
+      "qualifications": "MBBS, FCPS",
+      "department": "General Surgery",
+      "timings": "Mon - Saturday01:00 pm - 03:00 pm; Mon -Saturday05:00 pm - 09:00 pm"
+    },
+    {
+      "name": "Dr. Maratab Ali",
+      "specialty": "Consultant General Surgeon — General Surgery, General, Laparoscopic & Bariatric Surgery",
+      "qualifications": "MBBS, FCPS",
+      "department": "General Surgery",
+      "timings": "Mon–Sat 01:00 pm - 09:00 pm"
+    },
+    {
+      "name": "Dr. Maria Ahmad",
+      "specialty": "Consultant Gynecologist — Fertility, Obstetrics & Gynecology",
+      "qualifications": "MBBS, MRCOG",
+      "department": "Fertility, Obstetrics & Gynecology",
+      "timings": "Tue 12:00 pm - 04:00 pm; Thu 12:00 pm - 04:00 pm"
+    },
+    {
+      "name": "Dr. Memoona Faiyaz",
+      "specialty": "Consultant Gynecologist — Obstetrics & Gynecology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Obstetrics & Gynecology",
+      "timings": "Mon–Sat 12:00 pm - 02:00 pm"
+    },
+    {
+      "name": "Dr. Muhammad Amir Sohail",
+      "specialty": "Consultant Orthopaedic Surgery — Orthopedics sports surgeon",
+      "qualifications": "MBBS ,BS(Hons), FCPS ( ORTH)",
+      "department": "Orthopedics sports surgeon",
+      "timings": "Mon–Fri 02:00 pm – 5:00 pm"
+    },
+    {
+      "name": "Dr. Muhammad Bilal",
+      "specialty": "Consultant Orthopaedic Surgeon — Orthopaedic Surgery",
+      "qualifications": "MBBS, FCPS, FRCS",
+      "department": "Orthopaedic Surgery",
+      "timings": "Mon–Sat 02:00 pm – 04:00 pm"
+    },
+    {
+      "name": "Dr. Muhammad Bilal Nasir",
+      "specialty": "Consultant Gastroenterologist — Gastroenterology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Gastroenterology",
+      "timings": "Mon–Fri 06:00 pm to 08:00 pm; Sat 03:00 pm to 06:00 pm"
+    },
+    {
+      "name": "Dr. Muhammad Farooq Afzal",
+      "specialty": "Consultant General Surgeon — General & Bariatric Surgery",
+      "qualifications": "MBBS, FCPS",
+      "department": "General & Bariatric Surgery",
+      "timings": "Mon–Sat 03:00 pm - 06:00 pm"
+    },
+    {
+      "name": "Dr. Muhammad Haroon",
+      "specialty": "Consultant Rheumatologist — Rheumatology, Rheumatology & Internal Medicine",
+      "qualifications": "MBBS, MRCP",
+      "department": "Rheumatology",
+      "timings": "Mon–Sat 06:00 pm – 10:00 pm"
+    },
+    {
+      "name": "Dr. Muhammad Hassan Ali",
+      "specialty": "Consultant Ophthalmologist — Ophthalmology",
+      "qualifications": "MBBS, FCPS, FCPS",
+      "department": "Ophthalmology",
+      "timings": "Mon–Fri 06:00 pm – 08:00 pm"
+    },
+    {
+      "name": "Dr. Muhammad Iqbal",
+      "specialty": "Consultant Urologist — Urology",
+      "qualifications": "MBBS, MS Urology",
+      "department": "Urology",
+      "timings": "Mon–Fri 03:00 pm – 05:00 pm"
+    },
+    {
+      "name": "Dr. Muhammad Irfan",
+      "specialty": "Consultant Neurosurgeon — Neurosurgery",
+      "qualifications": "MBBS, FACS,CMT,M.S,MD",
+      "department": "Neurosurgery",
+      "timings": "Mon–Sat 03:00 pm – 05:00 pm"
+    },
+    {
+      "name": "Dr. Muhammad Irfan Nazir",
+      "specialty": "Consultant Urologist — Urology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Urology",
+      "timings": "Mon–Fri 05:00 pm – 07:00 pm"
+    },
+    {
+      "name": "Dr. Muhammad Kashif",
+      "specialty": "Consultant Medical Oncologist — Medical Oncology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Medical Oncology",
+      "timings": "Mon–Fri 02:00 pm – 05:00 pm"
+    },
+    {
+      "name": "Dr. Muhammad Saleem Akhtar",
+      "specialty": "Consultant Urologist — Urology",
+      "qualifications": "MBBS, Master of Surgery",
+      "department": "Urology",
+      "timings": "Mon -Saturday 05:00 pm – 08:00 pm; Mon -Saturday10:00 am – 11:30 am"
+    },
+    {
+      "name": "Dr. Muhammad Salman Rehman",
+      "specialty": "Consultant Nephrologist — Nephrology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Nephrology",
+      "timings": "Mon–Sat 08:00 am – 10:00 pm"
+    },
+    {
+      "name": "Prof. Dr. Muhammad Sarwar",
+      "specialty": "Consultant Cardiologist — Cardiology, Interventional Cardiology",
+      "qualifications": "MBBS, DABIM, DABC",
+      "department": "Cardiology",
+      "timings": "Mon–Fri 01:00 pm to 03:00 pm"
+    },
+    {
+      "name": "Dr. Muhammad Shahzad",
+      "specialty": "Consultant Pediatrician — Paeds, Pediatrics & Neonatology",
+      "qualifications": "MBBS, FCPS, FCPS",
+      "department": "Paeds",
+      "timings": "Mon–Sat 07:00 pm – 09:30 pm"
+    },
+    {
+      "name": "Dr. Muhammad Tahir Kamal Sahu",
+      "specialty": "Consultant Cardiologist — Interventional",
+      "qualifications": "MBBS, Dip (Cardiology)",
+      "department": "Interventional",
+      "timings": "Mon–Fri 10:00 am to 02:00 pm"
+    },
+    {
+      "name": "Dr. Muhammad Tariq Sohail",
+      "specialty": "Consultant Orthopaedic Surgeon — Orthopaedic Surgery",
+      "qualifications": "MBBS, FRCSEd, FRCS, MS Orthopaedic Surgery",
+      "department": "Orthopaedic Surgery",
+      "timings": "Mon -Saturday 07:00 pm – 09:00 pm; Mon -Saturday12:00 pm – 02:00 pm"
+    },
+    {
+      "name": "Dr. Muhammad Tayyab",
+      "specialty": "Consultant Ophthalmologist — Ophthalmology",
+      "qualifications": "MBBS, MCPS, FCPS",
+      "department": "Ophthalmology",
+      "timings": "Mon -Saturday04:00 pm – 06:00 pm; Mon -Saturday11:00 am – 02:00 pm"
+    },
+    {
+      "name": "Dr. Muhammad Usman Tariq",
+      "specialty": "Consultant Dental Surgeon — Dental Surgery",
+      "qualifications": "BDS",
+      "department": "Dental Surgery",
+      "timings": "Mon–Sat 10:00 am – 06:00 pm"
+    },
+    {
+      "name": "Dr. Mumtaz Hussain",
+      "specialty": "Consultant Pediatric Orthopaedic Surgeon — Orthopaedic Surgery",
+      "qualifications": "MBBS, FCPS, MCPS",
+      "department": "Orthopaedic Surgery",
+      "timings": "Mon–Fri 06:00 pm – 08:00 pm"
+    },
+    {
+      "name": "Dr. Munir Amin Mughal",
+      "specialty": "Consultant Urologist — Urology, Urology & Renal Transplant",
+      "qualifications": "MBBS, FRCS, Dip (Urology)",
+      "department": "Urology",
+      "timings": "Mon–Sat 09:00 am – 01:00 pm"
+    },
+    {
+      "name": "Dr. Muzammal Aslam Kataria",
+      "specialty": "Consultant Medicine — Orthodontic Dental Surgery",
+      "qualifications": "MBBS,FCPS,FPSIM",
+      "department": "Orthodontic Dental Surgery",
+      "timings": "Mon–Sat 10:00 am – 06:00 pm"
+    },
+    {
+      "name": "Dr. Naveed Haider",
+      "specialty": "Consultant Pediatric Surgeon — Paediatric Surgery",
+      "qualifications": "MBBS, FCPS",
+      "department": "Paediatric Surgery",
+      "timings": "Mon–Sat 08:00 pm – 10:00 pm"
+    },
+    {
+      "name": "Dr. Nazir Ahmed",
+      "specialty": "Consultant Neurosurgeon — Neuro Surgery",
+      "qualifications": "MBBS, MS Surgery",
+      "department": "Neuro Surgery",
+      "timings": "Mon–Thu 10:00 am - 12:00 pm"
+    },
+    {
+      "name": "Dr. Nazish Khalid",
+      "specialty": "Consultant Gynaecology Oncologist — Obstetrics and Gynecology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Obstetrics and Gynecology",
+      "timings": "Mon–Sat 09:00 am to 12:00 pm"
+    },
+    {
+      "name": "Dr. Noor-ul-Arfeen",
+      "specialty": "Consultant Medicine — Pulmonology & Critical Care",
+      "qualifications": "MBBS, FCPS",
+      "department": "Pulmonology & Critical Care",
+      "timings": "Mon–Thu 02:00 pm - 05:00 pm; Sat 02:00 pm - 05:00 pm"
+    },
+    {
+      "name": "Dr. Noreen Huma",
+      "specialty": "Consultant Gynecologist — Obstetrics & Gynecology",
+      "qualifications": "MBBS, MCPS, FCPS",
+      "department": "Obstetrics & Gynecology",
+      "timings": "Mon–Fri 3:30 pm - 05:30 pm"
+    },
+    {
+      "name": "Dr. Nouman Ahmad",
+      "specialty": "Consultant Neurosurgeon — Neurosurgery",
+      "qualifications": "MBBS, MS Neurosurgery",
+      "department": "Neurosurgery",
+      "timings": "Mon–Sat 02:00 pm – 04:00 pm"
+    },
+    {
+      "name": "Dr. Omer Zubair",
+      "specialty": "Consultant Orthopedic Surgeon — Trauma and Orthopaedics",
+      "qualifications": "FRCS Trauma & Orthopaedic (England)",
+      "department": "Trauma and Orthopaedics",
+      "timings": "Mon–Fri 1:00 pm – 04:00 pm"
+    },
+    {
+      "name": "Dr. Quratulain Sajjida",
+      "specialty": "Consultant Dermatologist — Dermatology",
+      "qualifications": "MBBS, MCPS",
+      "department": "Dermatology",
+      "timings": "Mon–Tue 03:00 pm – 06:00 pm; Wed 11:00 am – 03:00 pm; Thu–Fri 03:00 pm – 06:00 pm; Sat 11:00 am – 03:00 pm"
+    },
+    {
+      "name": "Dr. Rehana Aamer Khan",
+      "specialty": "Consultant Gynecologist — Obstetrics & Gynecology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Obstetrics & Gynecology",
+      "timings": "Mon–Sat 09:00 am - 02:00 pm"
+    },
+    {
+      "name": "Dr. Rizwan Masood Butt",
+      "specialty": "Consultant Neurosurgeon — Neurosurgery",
+      "qualifications": "MBBS, FRCS, FCPS",
+      "department": "Neurosurgery",
+      "timings": "Mon–Sat 03:00 pm – 05:00 pm"
+    },
+    {
+      "name": "Dr. Saba Zartash",
+      "specialty": "Consultant Medicine — Internal Medicine",
+      "qualifications": "MBBS, FCPS",
+      "department": "Internal Medicine",
+      "timings": "Mon–Sat 06:00 pm – 09:00 pm"
+    },
+    {
+      "name": "Dr. Sabahat Khan",
+      "specialty": "Consultant Gynecologist — Fertility, Obstetrics & Gynecology",
+      "qualifications": "MBBS, DGO, FCPS",
+      "department": "Fertility, Obstetrics & Gynecology",
+      "timings": "Tue 07:00 pm - 09:00 pm; Thu–Sat 07:00 pm - 09:00 pm"
+    },
+    {
+      "name": "Dr. Sadia Ahmad",
+      "specialty": "Consultant Gynecologist — Obstetrics & Gynecology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Obstetrics & Gynecology",
+      "timings": "Mon–Sat 04:00 pm - 06:00 pm"
+    },
+    {
+      "name": "Dr. Sajjad Hussain",
+      "specialty": "Consultant Orthopaedic Surgeon — Orthopedic Surgery",
+      "qualifications": "MBBS, FCPS",
+      "department": "Orthopedic Surgery",
+      "timings": "Mon–Sat 06:30 pm – 09:00 pm"
+    },
+    {
+      "name": "Dr. Saleem Arif",
+      "specialty": "Consultant General Surgeon — General and Laparoscopic Surgery",
+      "qualifications": "MBBS BSc Bs (King’s College London), FRCS (London), FRCS (Glasgow), FACS (USA)",
+      "department": "General and Laparoscopic Surgery",
+      "timings": "Mon–Sat 10 am - 12 pm"
+    },
+    {
+      "name": "Dr. Samra Majeed",
+      "specialty": "Consultant Neuro Surgeon — Clinical interest, Brain tumors, Spinal tumors, Spinal diseases, Pediatric neurosurgical diseases",
+      "qualifications": "",
+      "department": "Neuro Surgery",
+      "timings": "Mon–Sat 10:00 am – 06:00 pm"
+    },
+    {
+      "name": "Prof. Dr. Sarfraz Latif",
+      "specialty": "Consultant Ear, Nose, Throat — ENT Surgery",
+      "qualifications": "MBBS, FCPS, MSc",
+      "department": "ENT Surgery",
+      "timings": "Mon–Fri 05:00 pm - 09:00 pm"
+    },
+    {
+      "name": "Dr. Shahid Aslam",
+      "specialty": "Consultant Pediatrician — Paeds, Pediatrics",
+      "qualifications": "MBBS, MRCP",
+      "department": "Paeds",
+      "timings": "Mon -Saturday07:00 pm - 10:00 pm; Mon -Saturday11:00 am - 03:00 pm"
+    },
+    {
+      "name": "Dr. Shahid Sarwar",
+      "specialty": "Consultant Gastroenterologist — Gastroenterology",
+      "qualifications": "MBBS, FCPS, MCPS",
+      "department": "Gastroenterology",
+      "timings": "Mon - Friday02:00 pm – 04:00 pm; Mon - Friday07:00 pm – 10:00 pm"
+    },
+    {
+      "name": "Dr. Shahryar Ahmad Sheikh",
+      "specialty": "Consultant Cardiologist — Cardiology, Interventional Cardiology",
+      "qualifications": "MBBS, DABIM, DABC",
+      "department": "Cardiology",
+      "timings": "Mon–Fri 12:00 pm to 04:00 pm"
+    },
+    {
+      "name": "Dr. Shahzad Anwar",
+      "specialty": "Consultant Pain & Spine Physician — Pain & Spine Physician – Regenerative Medicine Specialist",
+      "qualifications": "",
+      "department": "Pain & Spine Physician – Regenerative Medicine Specialist",
+      "timings": "Mon–Fri 10:00 am – 04:00 pm"
+    },
+    {
+      "name": "Dr. Shahzad Ashraf",
+      "specialty": "Consultant Urologist — Urology, Urology & Renal Transplant",
+      "qualifications": "MBBS, FCPS",
+      "department": "Urology",
+      "timings": "Mon–Fri 04:00 pm – 06:00 pm"
+    },
+    {
+      "name": "Dr. Shazia Riaz",
+      "specialty": "Consultant Pediatric Oncologist — Paediatric Oncology, Pediatric Oncologist & Hematologist",
+      "qualifications": "MBBS, DABP, DABHO",
+      "department": "Paediatric Oncology",
+      "timings": "Mon–Fri 04:00 pm – 06:00 pm"
+    },
+    {
+      "name": "Dr. Shiraz Aslam",
+      "specialty": "Consultant Ear, Nose, Throat — ENT / Otolaryngology",
+      "qualifications": "MBBS, FRCS",
+      "department": "ENT / Otolaryngology",
+      "timings": "Mon–Sat 01:00 pm to 04:00 pm"
+    },
+    {
+      "name": "Dr. Sidra Hareem",
+      "specialty": "Consultant Hematologist — Hematology",
+      "qualifications": "",
+      "department": "Hematology",
+      "timings": "Mon 02:00 pm – 04:30 pm; Wed 02:00 pm – 04:30 pm; Fri 02:00 pm – 04:30 pm"
+    },
+    {
+      "name": "Dr. Sidra Saleem",
+      "specialty": "Consultant Nephrologist, Obesity & Diabetologist — Nephrology & Endocrinology, Internal Medicine & Diabetes",
+      "qualifications": "MBBS, MD, DABM, DABN, FACP",
+      "department": "Nephrology & Endocrinology",
+      "timings": "Tue 09:00 am – 02:00 pm; Thu 09:00 am – 02:00 pm; Sat 09:00 am – 02:00 pm"
+    },
+    {
+      "name": "Dr. Syed Ghazanfar Ali Shah",
+      "specialty": "Consultant Orthopaedic Surgeon — Orthopaedic Surgery",
+      "qualifications": "MBBS, FRCS, DABOS",
+      "department": "Orthopaedic Surgery",
+      "timings": "Mon–Sat 09:00 am – 01:00 pm"
+    },
+    {
+      "name": "Dr. Syed Mazhar Ali Naqvi",
+      "specialty": "Consultant Pulmonologist — Pulmonology",
+      "qualifications": "MD, FCPS",
+      "department": "Pulmonology",
+      "timings": "Mon–Sat 05:00 pm – 08:00 pm"
+    },
+    {
+      "name": "Dr. Syed Muhammad Bilal",
+      "specialty": "Consultant General Surgeon — General Surgery, General & Laparoscopic Surgery",
+      "qualifications": "MBBS, FCPS",
+      "department": "General Surgery",
+      "timings": "Mon–Sat 03:00 pm – 07:00 pm"
+    },
+    {
+      "name": "Dr. Syeda Huma Zartash",
+      "specialty": "Consultant Medicine — Internal Medicine",
+      "qualifications": "MBBS, MRCP",
+      "department": "Internal Medicine",
+      "timings": "Mon–Sat 12:00 pm – 02:00 pm"
+    },
+    {
+      "name": "Dr. Tahia Ikram",
+      "specialty": "Consultant Dental Surgeon — Dental Surgery",
+      "qualifications": "BDS",
+      "department": "Dental Surgery",
+      "timings": "Mon–Sat 10:00 am – 06:00 pm"
+    },
+    {
+      "name": "Dr. Tahir Siddique",
+      "specialty": "Consultant Medicine — Internal Medicine",
+      "qualifications": "MBBS, FCPS",
+      "department": "Internal Medicine",
+      "timings": "Mon–Sat 03:00 pm – 07:00 pm"
+    },
+    {
+      "name": "Prof. Dr. Talat Shah",
+      "specialty": "Consultant Medicine — Internal Medicine",
+      "qualifications": "MBBS, DABIM",
+      "department": "Internal Medicine",
+      "timings": "Mon -Saturday05:00 pm to 9:00 pm; Mon -Saturday10:00 am - 02:00 pm"
+    },
+    {
+      "name": "Dr. Tariq Rafiq Khan",
+      "specialty": "Consultant Pediatrician — Paeds, Pediatrics & Neonatology",
+      "qualifications": "MBBS, DABP",
+      "department": "Paeds",
+      "timings": "Mon–Sat 10:00 am – 03:00 pm"
+    },
+    {
+      "name": "Dr. Umair Abu Bakar Siddiq",
+      "specialty": "Consultant Orthopaedic Surgery — Orthopedic Surgery",
+      "qualifications": "MBBS, FCPS",
+      "department": "Orthopedic Surgery",
+      "timings": "Mon–Sat 05:00 pm - 07:00 pm"
+    },
+    {
+      "name": "Dr. Usama Javaid",
+      "specialty": "Consultant Ophthalmologist — Ophthalmology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Ophthalmology",
+      "timings": "Mon–Fri 03:00 pm – 05:00 pm"
+    },
+    {
+      "name": "Dr. Usman Ali Rehman",
+      "specialty": "Consultant General Surgeon — General Surgery, General & Laparoscopic Surgery",
+      "qualifications": "MBBS, FCPS, MPH",
+      "department": "General Surgery",
+      "timings": "Mon–Sat 02:00 pm – 04:00 pm"
+    },
+    {
+      "name": "Dr. Wafa Najeeb",
+      "specialty": "Consultant Gynecologist — Obstetrics & Gynecology",
+      "qualifications": "MBBS, FCPS",
+      "department": "Obstetrics & Gynecology",
+      "timings": "Mon -Saturday01:00 pm - 03:00 pm; Mon -Saturday05:00 pm - 09:00 pm"
+    },
+    {
+      "name": "Dr. Waqas A. Chaudhary",
+      "specialty": "Consultant Pain & Spine Physician — Pain & Spine Physician – Regenerative Medicine Specialist",
+      "qualifications": "",
+      "department": "Pain & Spine Physician – Regenerative Medicine Specialist",
+      "timings": "Mon–Fri 10:00 am – 04:00 pm"
+    },
+    {
+      "name": "Dr. Waseem Sajjad",
+      "specialty": "Consultant Cardiologist",
+      "qualifications": "MD, FACC, Director Cardiac Electrophysiology IMC Hospital",
+      "department": "Cardiologist",
+      "timings": "Mon 02:00 Pm – 04:00 Pm; Wed–Thu 02:00 Pm – 04:00 Pm"
+    },
+    {
+      "name": "Dr. Zarfishan Tahir",
+      "specialty": "Consultant Microbiologist",
+      "qualifications": "MBBS, M.Phil (Microbiology)",
+      "department": "Pathology & Laboratory",
+      "timings": ""
+    },
+    {
+      "name": "Dr. Zeeshan Ahmad Raza",
+      "specialty": "Consultant Andro Urology — Andrology/Urology",
+      "qualifications": "MBBS, MS",
+      "department": "Andrology/Urology",
+      "timings": "Mon–Wed 02:00 pm to 04:00 pm"
+    },
+    {
+      "name": "Dr. Zeeshan Tariq",
+      "specialty": "Consultant Oncologist — Breast Cancer, Lung Cancer",
+      "qualifications": "MBBS, MD (USA), FACP (USA), FRCP (London)",
+      "department": "Breast Cancer",
+      "timings": "Mon–Fri 11:00 pm – 02:00 pm"
+    }
+  ],
+  "labPackages": [
+    {
+      "name": "Executive Health Checkup",
+      "tests": [
+        "Complete Blood count (CBC)",
+        "Blood group + Rh Factor",
+        "Blood sugar Fasting",
+        "Liver function tests",
+        "Kidney function tests",
+        "Lipid profile",
+        "TSH",
+        "Urine complete examination",
+        "Ultrasound whole abdomen + pelvic",
+        "Chest X-Ray",
+        "ECG"
+      ]
+    },
+    {
+      "name": "Cardiac Enzymes",
+      "tests": [
+        "CPK",
+        "CK-MB",
+        "TROP-I",
+        "LDH"
+      ]
+    },
+    {
+      "name": "Metabolic profile",
+      "tests": [
+        "Blood sugar fasting /PP",
+        "Lipid profile",
+        "Liver function tests",
+        "Thyroid function tests",
+        "Uric acid",
+        "Blood urea",
+        "Serum Creatinine",
+        "Inorganic phosphorous",
+        "Complete blood count (CBC)",
+        "Urine Complete Examination",
+        "Homocysteine",
+        "Calcium"
+      ]
+    },
+    {
+      "name": "Basic Health Checkup",
+      "tests": [
+        "Complete Blood count (CBC)",
+        "Blood group + Rh Factor",
+        "Blood sugar Fasting",
+        "Blood urea",
+        "Serum cholesterol",
+        "SGOT",
+        "SGPT",
+        "Urine complete examination",
+        "Chest X-Ray P/A View",
+        "ECG"
+      ]
+    },
+    {
+      "name": "Fertility Profile-Male",
+      "tests": [
+        "Blood Sugar Fasting /PP",
+        "FSH",
+        "LH",
+        "Prolactin",
+        "Testosterone",
+        "Semen analysis",
+        "Semen analysis C/S"
+      ]
+    },
+    {
+      "name": "Hypertension Profile",
+      "tests": [
+        "Blood Sugar Fasting /PP",
+        "Lipid profile",
+        "Blood urea",
+        "Serum Creatinine",
+        "Uric acid",
+        "Electrolytes",
+        "Complete blood count",
+        "Urine complete examination",
+        "USG whole abdomen + pelvis",
+        "ECG"
+      ]
+    },
+    {
+      "name": "Pre-Employment Profile",
+      "tests": [
+        "Complete Blood count (CBC)",
+        "Blood sugar Random",
+        "HbsAg",
+        "Anti-HCV",
+        "HIV",
+        "Urine complete examination",
+        "Chest X-Ray",
+        "ECG"
+      ]
+    },
+    {
+      "name": "Well Women Health Checkup",
+      "tests": [
+        "Complete blood count (CBC)",
+        "Blood group + Rh factor",
+        "HBSAg",
+        "HIV",
+        "Blood sugar fasting /PP",
+        "TSH",
+        "Lipid profile",
+        "Liver function tests",
+        "Urine complete examination",
+        "PAP smear for women"
+      ]
+    },
+    {
+      "name": "Preoperative Profile",
+      "tests": [
+        "Bleeding time clotting time",
+        "Chest X-Ray",
+        "Complete blood count",
+        "Serum Creatinine",
+        "Blood sugar fasting/PP",
+        "HBSAG",
+        "HIV",
+        "Blood urea",
+        "Urine routine examination",
+        "ECG"
+      ]
+    }
+  ],
+  "facilities": [
+    {
+      "name": "Emergency Care",
+      "summary": "24/7 emergency department and ambulance/rapid-response service for urgent medical and surgical needs."
+    },
+    {
+      "name": "Outpatient Services",
+      "summary": "Consultant clinics, patient education and health-monitoring programmes."
+    },
+    {
+      "name": "ICU Facilities",
+      "summary": "Medical, surgical, cardiac (CCU), pediatric (PICU), neonatal (NICU) and neuro critical care with ventilators and continuous monitoring."
+    },
+    {
+      "name": "Operating Theaters",
+      "summary": "Operating theatres equipped for procedures from appendectomy to transplants, including robotic surgery."
+    },
+    {
+      "name": "Wards and VIP Suites",
+      "summary": "General wards and private rooms/suites with attached washrooms, LED screens, companion rest area and mini-fridges."
+    },
+    {
+      "name": "Pediatrics & Neonatal Care",
+      "summary": "Pediatric wards and neonatal ICU with US board-certified physicians."
+    },
+    {
+      "name": "Pathology & Laboratory",
+      "summary": "Accredited pathology labs (ISO 15189:2012, PNAC; PHC-registered) running diagnostic panels under quality control, plus home sampling."
+    },
+    {
+      "name": "Imaging and Nuclear Medicine",
+      "summary": "3D ultrasound, CT, MRI, PET CT and radio-guided diagnostic procedures under one roof."
+    },
+    {
+      "name": "640-Slice Cardiac CT",
+      "summary": "Described as Punjab's first 640-slice cardiac CT scanner in a private hospital, for fast, detailed cardiac imaging."
+    },
+    {
+      "name": "PET CT Centre",
+      "summary": "Described as Punjab's first and only private PET CT centre, for cancer staging, cardiac viability and neurological assessment."
+    },
+    {
+      "name": "MRI Centre",
+      "summary": "1.5 Tesla wide-bore MRI and open MRI, including cardiac, breast, overweight-patient (up to 250 kg table capacity) and anaesthesia-supported scans."
+    },
+    {
+      "name": "Dialysis Centre",
+      "summary": "Hemodialysis, peritoneal-dialysis support, vascular-access care and emergency dialysis under nephrologists."
+    },
+    {
+      "name": "Cancer Center",
+      "summary": "Purpose-built centre (Nov 2014) with 14 private chemotherapy infusion suites."
+    },
+    {
+      "name": "Pharmacy",
+      "summary": "In-house pharmacy open 24/7 on the first floor near Emergency, stocking close to 8,000 brand-name and generic medicines, with home delivery for verified prescriptions."
+    },
+    {
+      "name": "Blood Bank",
+      "summary": "Donor blood screened to international standards; accredited by Punjab Blood Transfusion Authority and Punjab Healthcare Commission."
+    },
+    {
+      "name": "Ambulance Services",
+      "summary": "24/7 ALS/BLS ambulances, critical-care and inter-hospital transfers across Lahore."
+    },
+    {
+      "name": "Electronic Medical Records (EMRs)",
+      "summary": "Electronic medical records used across the patient journey."
+    },
+    {
+      "name": "Cafeteria",
+      "summary": "Two in-house cafeterias, including special-diet catering with clinical nutrition input; outside food is not allowed."
+    },
+    {
+      "name": "Parking",
+      "summary": "Extensive self-parking with 24-hour valet service."
+    }
+  ],
+  "news": [
+    {
+      "title": "Breast Cancer Symptoms to Look for Early Screening",
+      "summary": "Awareness article (8 Apr 2026) on recognising breast-cancer symptoms and the importance of early screening."
+    },
+    {
+      "title": "Pneumonia Symptoms in Children",
+      "summary": "Article (8 Mar 2026) on pneumonia as a leading cause of death in under-fives and symptoms to watch for in children."
+    },
+    {
+      "title": "How to Protect Your Lungs from Smog?",
+      "summary": "Article (1 Mar 2026) on smog's respiratory effects in Pakistani cities and protecting lung health."
+    },
+    {
+      "title": "Avail Comprehensive Mother and Child Health Services in Lahore",
+      "summary": "Article (15 Feb 2026) on antenatal, maternal and child health services at DHMC."
+    },
+    {
+      "title": "What is Type 2 Diabetes Treatment?",
+      "summary": "Article (13 Feb 2026) explaining type 2 diabetes and DHMC's customised treatment plans."
+    },
+    {
+      "title": "How to Control Diabetes?",
+      "summary": "Article (30 Jan 2026) on managing diabetes, its complications, and prevention/delay strategies."
+    },
+    {
+      "title": "Doctors Care – Volume III Issue 1",
+      "summary": "DHMC 'Doctors Care' newsletter, Volume III Issue 1 (no article body text in mirror; likely image/PDF)."
+    },
+    {
+      "title": "Doctors Care – Volume III Issue 2",
+      "summary": "DHMC 'Doctors Care' newsletter, Volume III Issue 2 (no article body text in mirror)."
+    },
+    {
+      "title": "Doctors Care – Volume III Issue 3",
+      "summary": "DHMC 'Doctors Care' newsletter, Volume III Issue 3 (no article body text in mirror)."
+    },
+    {
+      "title": "Doctors Care – Volume III Issue 4",
+      "summary": "DHMC 'Doctors Care' newsletter, Volume III Issue 4 (no article body text in mirror)."
+    },
+    {
+      "title": "Doctors Care – Volume III Issue 5",
+      "summary": "DHMC 'Doctors Care' newsletter, Volume III Issue 5 (no article body text in mirror)."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is an MRI scan?",
+      "a": "MRI uses a magnetic field and radio waves (no radiation) to produce detailed images of organs, soft tissue, bones and joints."
+    },
+    {
+      "q": "Where can I get an MRI in Lahore?",
+      "a": "DHMC offers a 1.5 Tesla wide-bore MRI and an open MRI under one roof, serving claustrophobic, overweight and pediatric patients, including anaesthesia-supported scans."
+    },
+    {
+      "q": "What is a 1.5 Tesla wide-bore MRI?",
+      "a": "A high-field scanner with a wider opening, combining sharp image quality with more comfort for larger or claustrophobic patients."
+    },
+    {
+      "q": "What is an open MRI and who is it for?",
+      "a": "An MRI with open sides instead of an enclosed tunnel, suited to claustrophobic/anxious patients, children, elderly and larger patients."
+    },
+    {
+      "q": "Can overweight patients get an MRI at Doctors Hospital?",
+      "a": "Yes — the MRI table capacity is up to 250 kg, with wide-bore and open designs."
+    },
+    {
+      "q": "What is a PET CT scan?",
+      "a": "A combined scan showing both body structure (CT) and metabolic activity (PET), used as a gold standard for cancer staging, cardiac viability and neurological diagnosis."
+    },
+    {
+      "q": "Which is the first private hospital in Punjab to offer PET CT?",
+      "a": "Doctors Hospital, Lahore, describes itself as Punjab's first and only private PET CT centre."
+    },
+    {
+      "q": "Why is PET CT important for cancer patients?",
+      "a": "It helps detect tumours early, check spread to lymph nodes or other organs, and assess response to chemotherapy or radiotherapy in one session."
+    },
+    {
+      "q": "What conditions are diagnosed with PET CT?",
+      "a": "Major cancers, coronary artery disease/cardiac viability, Alzheimer's disease, epilepsy, brain tumours, Parkinson's disease and unexplained fever of unknown origin."
+    }
+  ],
+  "conflicts": [
+    "Bed count: homepage intro and who-are-we-2 say '250-bed tertiary care' hospital, while homepage stats ('175+ Bed Hospital'), homepage About DHMC ('175 bed') and the site-wide footer ('175-bed hospital... more than 18 years') say 175. Both figures retained; verify before publishing.",
+    "Name spelling varies: 'Doctors Hospital & Medical Centre' vs 'Doctors Hospital & Medical Center' across pages (title tags use 'Center', body often 'Centre').",
+    "Doctor name variants: Dr. Rehana Aamer Khan (profile/robotic page) vs Dr. Rehana Kanwal (obstetrics page, slug dr-rehana-kanwal); Dr. Awais M (profile) with slug dr-awais-masood; Dr. Hassan Zahid (directory) vs Dr. HASSAAN ZAHID (profile); Dr. Fowad Shahzad Warraich (profile) vs Dr. Fawad Shahzad Warraich (emergency page); Dr. Shahid Aslam (directory) vs Dr. Muhammad Shahid Aslam (Pediatrics page).",
+    "Duplicate doctor profiles in mirror: Dr. Muhammad Kashif appears twice with identical details (deduped); Dr. Ilyas Sadiq appears twice with DIFFERENT timings (Mon-Fri 2-8pm/Sat 2-8pm vs Mon-Fri 5-9pm/Sat 2-5pm) — first kept, verify.",
+    "Dr. Fariha Farooq is 'Prof. Dr.' in directory, 'Dr.' on robotic-surgeons/executive pages. Dr. Javaid Asgher is 'Board Member' in directory but 'DHMC Chairman & Chief of Radiology' on his profile, while executive-team lists Dr. Farooq Saeed Khan as Chairman (post-May-2024 Farooq takeover; older pages not updated).",
+    "History page is mostly Farooq Hospital/Akhtar Saeed history (1985/1993/1995/2008/2012/2013/2015), not DHMC's own; DHMC founded 2000 per who-are-we/footer, but CEO message says the Pennsylvania group formed in 1996. Farooq West Wood beds: 220 (history) vs 250-bedded (chairman message); Farooq Allama Iqbal Town founded 1985 (history) vs 1986 (chairman).",
+    "Animated counters render as '0+' (Patients Cared for Annually / Procedures Performed Annually) on who-are-we/history/ICU/CT pages and '0 Doctors / 0 Medical Beds' on diagnostics — excluded as placeholder/unrendered; homepage static stats used instead.",
+    "Diagnostics page FAQ answers are lorem-ipsum placeholder text and its emergency number '+1-2345-3455-33' is a template placeholder — both excluded. Real FAQs taken from MRI/PET pages only.",
+    "Lab package test lists differ slightly between homepage and diagnostics for Basic Health Checkup (homepage splits 'Blood group'/'Rh Factor', diagnostics combines) — diagnostics version used. No package prices anywhere in mirror.",
+    "MRI/PET/CT pages intermittently say 'Farooq Hospital' instead of Doctors Hospital (copy carried over from sister hospital), and CT page claims 'Multiple Locations Across Lahore' — treat location claims with caution.",
+    "Stale content: footer 'Copyright 2023', 'more than 18 years', pharmacy text promising e-prescription 'launching soon in 2016', COVID-19 charges page, and spam/gambling links injected in some page footers (ignored).",
+    "Redirect stubs in mirror: who-are-we -> history, medical-specialities -> medical-allied -> robotic-surgery-2, surgical-specialities -> surgical-allied, robotic-surgery/robotic-surgery-2/heart-brain-body-scan-center are stubs; real content taken from who-are-we-2, medical-allied-2, surgical-allied, robotic-surgery-in-pakistan."
+  ],
+  "sources": [
+    "mirror: home (index.html)",
+    "mirror: contact-us",
+    "mirror: who-are-we-2",
+    "mirror: history",
+    "mirror: mission-vision",
+    "mirror: medical-allied-2",
+    "mirror: surgical-allied",
+    "mirror: our-doctor",
+    "mirror: personnel/* (128 profile pages)",
+    "mirror: diagnostics",
+    "mirror: emergency-care",
+    "mirror: dhmc-facility-overview",
+    "mirror: executive-team",
+    "mirror: chairman-message-2",
+    "mirror: ceo-message",
+    "mirror: robotic-surgeons",
+    "mirror: robotic-surgery-in-pakistan",
+    "mirror: transforming-healthcare-with-robotic-surgery",
+    "mirror: pain-regenerative-medicine",
+    "mirror: Pediatrics",
+    "mirror: obstetrics-gynecology",
+    "mirror: primary-care",
+    "mirror: surgical-care",
+    "mirror: women-health-care",
+    "mirror: heart-and-vascular-care",
+    "mirror: gastrointestinal-care",
+    "mirror: spine-and-ortho-care",
+    "mirror: interventional-radiology-care",
+    "mirror: cancer-center",
+    "mirror: visitor-guide",
+    "mirror: patient-rights",
+    "mirror: patient-support",
+    "mirror: partners-2",
+    "mirror: news-and-events",
+    "mirror: health-wellness",
+    "mirror: news/doctors-care-volume-iii-issue-1..5",
+    "mirror: breast-cancer-symptoms-to-look-for-early-screening",
+    "mirror: pneumonia-symptoms-in-children",
+    "mirror: how-to-protect-your-lungs-from-smog",
+    "mirror: avail-comprehensive-mother-and-child-health-services-in-lahore",
+    "mirror: what-is-type-2-diabetes-treatment",
+    "mirror: how-to-control-diabetes-2",
+    "mirror: best-mri-in-lahore-punjab-doctors-hospital",
+    "mirror: best-pet-scan-in-lahore-doctors-hospital",
+    "mirror: best-ct-angiography-in-lahore-doctors-hospital-medical-center",
+    "mirror: best-icu-in-lahore-advanced-critical-care-unit-at-doctors-hospital-lahore"
+  ]
+}
