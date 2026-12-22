@@ -49,7 +49,7 @@ export const deptIcon = name => {
   return 'cross';
 };
 
-const HUES = [['#dceef6', '#b7d9ea'], ['#e2f2f1', '#bfe3e0'], ['#e8eef7', '#c3d4ea'], ['#eef5f9', '#cfe4ef'], ['#e6f0f7', '#bcd6e8']];
+const HUES = [['#e3f2e9', '#bfe3d2'], ['#e9f5ef', '#c8e8d8'], ['#eef7f1', '#d3ecdf'], ['#e6f3ec', '#b9dec9'], ['#f0f7f2', '#cfe9da']];
 const hash = s => [...s].reduce((a, c) => a + c.charCodeAt(0), 0);
 export function Scene({ seed = 'DHMC', label = '', height = 210 }) {
   const [a, b] = HUES[hash(seed) % HUES.length];
@@ -58,12 +58,12 @@ export function Scene({ seed = 'DHMC', label = '', height = 210 }) {
     <svg viewBox="0 0 640 360" style={{ width: '100%', height, objectFit: 'cover' }} role="img" aria-label={label || seed} preserveAspectRatio="xMidYMid slice">
       <defs><linearGradient id={gid} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
       <rect width="640" height="360" fill={`url(#${gid})`} />
-      <circle cx="540" cy="60" r="120" fill="rgba(255,255,255,.55)" /><circle cx="80" cy="320" r="140" fill="rgba(14,124,134,.10)" />
-      <g fill="rgba(255,255,255,.88)" stroke="rgba(11,53,86,.14)"><rect x="90" y="150" width="150" height="180" rx="10" /><rect x="260" y="95" width="190" height="235" rx="10" /><rect x="470" y="175" width="110" height="155" rx="10" /></g>
-      <g fill="rgba(14,124,134,.55)">{[0,1,2,3].map(r => [0,1,2,3,4].map(c => <rect key={r+'-'+c} x={282 + c * 34} y={150 + r * 42} width="18" height="24" rx="3" opacity={((r + c + hash(seed)) % 3) ? .9 : .35} />))}</g>
-      <path d="M340 52h30v30h30v30h-30v30h-30v-30h-30V82h30z" fill="#0e7c86" />
-      <path d="M0 332 Q160 300 320 326 T640 318 V360 H0z" fill="rgba(11,53,86,.14)" />
-      {label && <text x="320" y="322" textAnchor="middle" fill="#0b3556" fontFamily="Fraunces,Georgia,serif" fontSize="27" fontWeight="650">{label}</text>}
+      <circle cx="540" cy="60" r="120" fill="rgba(255,255,255,.55)" /><circle cx="80" cy="320" r="140" fill="rgba(4,106,74,.10)" />
+      <g fill="rgba(255,255,255,.88)" stroke="rgba(6,57,43,.14)"><rect x="90" y="150" width="150" height="180" rx="10" /><rect x="260" y="95" width="190" height="235" rx="10" /><rect x="470" y="175" width="110" height="155" rx="10" /></g>
+      <g fill="rgba(4,106,74,.55)">{[0,1,2,3].map(r => [0,1,2,3,4].map(c => <rect key={r+'-'+c} x={282 + c * 34} y={150 + r * 42} width="18" height="24" rx="3" opacity={((r + c + hash(seed)) % 3) ? .9 : .35} />))}</g>
+      <path d="M340 52h30v30h30v30h-30v30h-30v-30h-30V82h30z" fill="#046a4a" />
+      <path d="M0 332 Q160 300 320 326 T640 318 V360 H0z" fill="rgba(6,57,43,.14)" />
+      {label && <text x="320" y="322" textAnchor="middle" fill="#06392b" fontFamily="Plus Jakarta Sans,Inter,sans-serif" fontSize="27" fontWeight="650">{label}</text>}
     </svg>
   );
 }
@@ -74,10 +74,10 @@ export function Avatar({ name, size = 96 }) {
     <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label={name}>
       <defs><linearGradient id={'av' + hash(name)} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
       <rect width="120" height="120" fill={`url(#av${hash(name)})`} />
-      <circle cx="60" cy="46" r="21" fill="#0b3556" opacity=".82" />
-      <path d="M22 112c5-24 20-34 38-34s33 10 38 34z" fill="#0b3556" opacity=".82" />
-      <path d="M48 84h24l-4 28H52z" fill="#0e7c86" />
-      <text x="60" y="24" textAnchor="middle" fill="#0a5f68" fontSize="15" fontWeight="800" fontFamily="Inter,sans-serif">{initials}</text>
+      <circle cx="60" cy="46" r="21" fill="#06392b" opacity=".85" />
+      <path d="M22 112c5-24 20-34 38-34s33 10 38 34z" fill="#06392b" opacity=".85" />
+      <path d="M48 84h24l-4 28H52z" fill="#046a4a" />
+      <text x="60" y="24" textAnchor="middle" fill="#03513a" fontSize="15" fontWeight="800" fontFamily="Inter,sans-serif">{initials}</text>
     </svg>
   );
 }
@@ -136,7 +136,7 @@ export const DoctorCard = ({ d }) => (
 );
 export const DeptCard = ({ d }) => (
   <article className="card photo-card">
-    <div className="ph"><img src={deptImage(d)} alt={d.name + ' at Doctors Hospital Lahore'} loading="lazy" width="1000" height="750" /><span className="tag">{d.name}</span></div>
+    <div className="ph"><img src={deptImage(d)} alt={d.name + ' at Doctors Hospital Lahore'} loading="lazy" width="1000" height="625" /><span className="tag">{d.name}</span></div>
     <div className="body">
       <div className="qicon"><Icon name={deptIcon(d.name)} /></div>
       <h3>{d.name}</h3><p>{d.summary}</p>
@@ -252,7 +252,7 @@ const Logo = ({ light = false }) => (
   <Link className="logo" to="/">
     <span className="logo-mark"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#fff" /></svg></span>
     <span><b style={light ? { color: '#fff' } : undefined}>Doctors Hospital</b>
-    <small style={light ? { color: '#9db9cf' } : undefined}>&amp; Medical Centre · Lahore</small></span>
+    <small style={light ? { color: '#a9cfba' } : undefined}>&amp; Medical Centre · Lahore</small></span>
   </Link>
 );
 export function Header() {

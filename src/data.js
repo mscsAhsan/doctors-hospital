@@ -95,7 +95,7 @@ export const docById = id => DOCTORS.find(d => d.id === id);
 /* Original DHMC photography extracted from the hospital's own website mirror
    (doctorshospital.com.pk/wp-content/uploads), resized + WebP-optimized. */
 export const IMG = {
-  hero: '/images/hero-care.webp', heroSm: '/images/hero-care-sm.webp',
+  hero: '/images/hero-building-1280.webp', heroSm: '/images/hero-building-860.webp', heroLg: '/images/hero-building-1672.webp', heroMobile: '/images/hero-building-mobile.webp', heroMobileSm: '/images/hero-building-mobile-sm.webp',
   aerial: '/images/hospital-aerial.webp', aerial2: '/images/hospital-aerial-2.webp',
   careTeam: '/images/care-team.webp', cathLab: '/images/cath-lab.webp',
   robotic: '/images/robotic.webp', theatre: '/images/theatre.webp',

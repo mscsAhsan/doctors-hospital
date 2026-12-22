@@ -10,8 +10,8 @@ function Chart({ data }) {
   const max = Math.max(...data.map(d => d.v), 1);
   return <svg viewBox="0 0 520 220" style={{ width: '100%' }} role="img" aria-label="Appointments by status">
     {data.map((d, i) => { const h = (d.v / max) * 140; return <g key={d.label}>
-      <rect x={40 + i * 120} y={180 - h} width="64" height={h} rx="10" fill={['#c08a2d', '#0b7a75', '#0d2f45', '#c0392b'][i]} />
-      <text x={72 + i * 120} y={168 - h} textAnchor="middle" fontWeight="800" fill="#0b3556">{d.v}</text>
+      <rect x={40 + i * 120} y={180 - h} width="64" height={h} rx="10" fill={['#f59e0b', '#046a4a', '#06392b', '#e4572e'][i]} />
+      <text x={72 + i * 120} y={168 - h} textAnchor="middle" fontWeight="800" fill="#06392b">{d.v}</text>
       <text x={72 + i * 120} y="205" textAnchor="middle" fontSize="13" fill="#4d665f">{d.label}</text></g>; })}
   </svg>;
 }

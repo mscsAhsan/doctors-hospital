@@ -113,7 +113,7 @@ export function Emergency() {
           </ul>
           <a className="btn btn-gold" href={HOSPITAL.phoneHref}><Icon name="phone" size={18} /> Call {HOSPITAL.phone}</a>
         </div>
-        <div className="page-hero-img"><img src={IMG.emergency} alt="DHMC emergency care nurse preparing treatment" loading="lazy" width="1000" height="750" /></div>
+        <div className="page-hero-img"><img src={IMG.emergency} alt="DHMC emergency care nurse preparing treatment" loading="lazy" width="1000" height="625" /></div>
       </div>
     </div></section>
   </>;
@@ -124,7 +124,7 @@ export function News() {
     <PageHero eyebrow="Health & wellness" title={<>News &amp; <em>health articles</em></>} lead="Health guidance from Doctors Hospital specialists — because taking care of a problem early beats dealing with complications later." />
     <section className="section"><div className="wrap">
       {NEWS.length ? <div className="grid3">{NEWS.map((n, i) => <article className="card photo-card" key={n.title}>
-        <div className="ph"><img src={NEWS_IMAGES[i % NEWS_IMAGES.length]} alt="" loading="lazy" width="1000" height="750" /><span className="tag">DHMC article</span></div>
+        <div className="ph"><img src={NEWS_IMAGES[i % NEWS_IMAGES.length]} alt="" loading="lazy" width="1000" height="625" /><span className="tag">DHMC article</span></div>
         <div className="body"><h3>{n.title}</h3><p>{n.summary}</p></div></article>)}</div>
         : <div className="notice">Articles are being updated. Visit doctorshospital.com.pk for the latest.</div>}
       <div id="faqs" style={{ marginTop: 60 }}><SectionHead eyebrow="Common questions" title={<>Frequently asked <em>questions</em></>} />

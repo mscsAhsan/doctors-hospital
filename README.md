@@ -6,9 +6,14 @@ live homepage). Layout follows Shalamar Hospital's navigation scene closely (top
 white header, dropdown sub-menus, Departments mega-menu grouping all 47 DHMC
 departments, Services & Facilities grouped Critical care / Diagnostics /
 Patient services, Doctors and Patient Services sub-menus, prominent Book
-Appointment CTA, serif-italic section headlines, stat row, centres of
-excellence, consultants, patient-portal section, rich footer columns) on a
-white/ivory background with a premium deep-navy + teal + gold-accent palette, serif-italic headlines, rounded photo cards and scroll-reveal animations (v3).
+Appointment CTA, stat row, centres of excellence, consultants,
+patient-portal section, rich footer columns).
+
+**v4 theme (totally changed):** clean white base, deep emerald green
+(#046A4A, matching the hospital signage/windows) + mint tints + charcoal ink,
+warm amber accent used sparingly, coral for emergency only. Geometric sans
+typography (Plus Jakarta Sans headings + Inter body) — no serif, no gold,
+no ivory, no navy/teal. Every page rethemed; nav/mega-menu structure kept.
 DHMC's own branding and real data only — no Shalamar content or assets.
 
 ## Run
@@ -35,14 +40,26 @@ npm run preview
   AI assistant chat (canned, safety rules) + live-chat handoff to inbox.
 - Data seeded in `src/data-extracted.json` (extracted from the mirror) merged in
   `src/data.js`; booking/portal/admin sync via localStorage. Demo rows are labelled.
-- **Original DHMC photography** (v3, at the owner's request): hero clinical
-  photo + aerial hospital inset, department/facility/lab/news images, gallery,
-  and 29 real consultant portraits matched by name — all extracted from the
-  hospital's own website mirror (`doctorshospital.com.pk/wp-content/uploads`),
-  resized and converted to WebP in `public/images/` (~1.7 MB total, lazy-loaded
-  below the fold, hero uses srcset). Doctors without a matched photo keep an
-  SVG avatar. No Shalamar or third-party images are used.
-- Functionalities (v3): global header search (doctors/departments/lab, keyboard
+- **Homepage hero (v4):** ONLY the owner-supplied aerial photograph of the
+  Doctors Hospital building, full-bleed — no collage, no inset, no second
+  hero photo. Optimized to WebP srcset (860/1280/1672w desktop, dedicated
+  mobile crop keeping building + signage visible), preloaded in index.html.
+  Headline/CTA/search overlay the left side on desktop; on mobile the photo
+  sits on top and copy stacks cleanly below it on white.
+- **Original DHMC photography** below the hero: department/facility/lab/news
+  images, gallery, and 29 real consultant portraits matched by name —
+  extracted from the hospital's own website mirror, resized/WebP in
+  `public/images/`, lazy-loaded below the fold. Image layout system: fixed
+  aspect-ratio boxes everywhere (16/10 cards, 4/3 split images, 4/5 doctor
+  portraits, uniform gallery tiles), object-fit cover with focal points, so
+  rows stay uniform and nothing stretches. Doctors without a matched photo
+  keep an SVG avatar. No Shalamar or third-party images are used.
+- **No page-change loading (v4):** there is no loader/spinner/skeleton/
+  progress bar anywhere. Home is eager; other route chunks are prefetched on
+  link hover/focus/touchstart and idle-prefetched after first paint
+  (`src/prefetch.js`), and the Suspense fallback is invisible (null), so
+  navigation feels instant.
+- Functionalities: global header search (doctors/departments/lab, keyboard
   navigation), hero doctor search, consultant carousel + animated counters,
   doctor finder sort/filter/load-more, booking with progress bar, live summary,
   date chips and slots matched to published clinic timings, portal reschedule/

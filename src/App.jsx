@@ -1,29 +1,50 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { BackTop, Chat, Footer, Header, MobileBar } from './components';
-const Home = lazy(() => import('./pages/Home'));
-const Departments = lazy(() => import('./pages/Departments').then(m => ({ default: m.Departments })));
-const DepartmentDetail = lazy(() => import('./pages/Departments').then(m => ({ default: m.DepartmentDetail })));
-const Doctors = lazy(() => import('./pages/Doctors').then(m => ({ default: m.Doctors })));
-const DoctorProfile = lazy(() => import('./pages/Doctors').then(m => ({ default: m.DoctorProfile })));
-const Booking = lazy(() => import('./pages/Booking'));
-const Portal = lazy(() => import('./pages/Portal'));
-const Admin = lazy(() => import('./pages/Admin'));
-const About = lazy(() => import('./pages/Misc').then(m => ({ default: m.About })));
-const LabPackages = lazy(() => import('./pages/Misc').then(m => ({ default: m.LabPackages })));
-const Emergency = lazy(() => import('./pages/Misc').then(m => ({ default: m.Emergency })));
-const News = lazy(() => import('./pages/Misc').then(m => ({ default: m.News })));
-const Contact = lazy(() => import('./pages/Misc').then(m => ({ default: m.Contact })));
-const NotFound = lazy(() => import('./pages/Misc').then(m => ({ default: m.NotFound })));
+import Home from './pages/Home';
+import { idlePrefetchAll, importers, prefetchFor } from './prefetch';
+
+/* Home is eager (first paint, hero preload). Other routes are lazy but
+   prefetched on hover/focus/touch + idle, so navigation is instant and
+   NO loading UI ever appears — Suspense fallback is invisible. */
+const Departments = lazy(() => importers.departments().then(m => ({ default: m.Departments })));
+const DepartmentDetail = lazy(() => importers.departments().then(m => ({ default: m.DepartmentDetail })));
+const Doctors = lazy(() => importers.doctors().then(m => ({ default: m.Doctors })));
+const DoctorProfile = lazy(() => importers.doctors().then(m => ({ default: m.DoctorProfile })));
+const Booking = lazy(importers.booking);
+const Portal = lazy(importers.portal);
+const Admin = lazy(importers.admin);
+const About = lazy(() => importers.misc().then(m => ({ default: m.About })));
+const LabPackages = lazy(() => importers.misc().then(m => ({ default: m.LabPackages })));
+const Emergency = lazy(() => importers.misc().then(m => ({ default: m.Emergency })));
+const News = lazy(() => importers.misc().then(m => ({ default: m.News })));
+const Contact = lazy(() => importers.misc().then(m => ({ default: m.Contact })));
+const NotFound = lazy(() => importers.misc().then(m => ({ default: m.NotFound })));
+
 export default function App() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    if (hash) { const t = setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' }), 120); return () => clearTimeout(t); }
+    if (hash) { const t = setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' }), 60); return () => clearTimeout(t); }
     window.scrollTo(0, 0);
   }, [pathname, hash]);
+  useEffect(() => {
+    idlePrefetchAll();
+    const warm = e => {
+      const a = e.target.closest?.('a[href^="/"]');
+      if (a) prefetchFor(a.getAttribute('href'));
+    };
+    document.addEventListener('mouseover', warm, { passive: true });
+    document.addEventListener('focusin', warm);
+    document.addEventListener('touchstart', warm, { passive: true });
+    return () => {
+      document.removeEventListener('mouseover', warm);
+      document.removeEventListener('focusin', warm);
+      document.removeEventListener('touchstart', warm);
+    };
+  }, []);
   return <>
     <Header />
-    <main><Suspense fallback={<div className="wrap" style={{ padding: '80px 0' }}><p className="lead">Loading…</p></div>}>
+    <main><Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/departments" element={<Departments />} />

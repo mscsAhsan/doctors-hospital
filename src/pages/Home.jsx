@@ -31,8 +31,14 @@ export default function Home() {
   const consultants = doctors.filter(d => doctorImage(d) && d.qualifications).slice(0, 10);
   const scrollCar = dir => carRef.current?.scrollBy({ left: dir * 350, behavior: 'smooth' });
   return <>
-    <section className="hero"><div className="wrap">
-      <div className="reveal">
+    <section className="hero">
+      <picture className="hero-media">
+        <source media="(max-width: 860px)" srcSet={`${IMG.heroMobileSm} 640w, ${IMG.heroMobile} 860w`} sizes="100vw" />
+        <img src={IMG.hero} srcSet={`${IMG.heroSm} 860w, ${IMG.hero} 1280w, ${IMG.heroLg} 1672w`} sizes="100vw"
+          alt="Doctors Hospital & Medical Centre building on Canal Bank, Johar Town, Lahore" width="1672" height="941" fetchPriority="high" />
+      </picture>
+      <div className="hero-badge"><span className="dot" /><span>Emergency open now<small>24/7 · {HOSPITAL.phone}</small></span></div>
+      <div className="wrap"><div className="hero-copy reveal">
         <span className="since"><b>2000</b> Serving Lahore since</span>
         <h1>Specialist care, <em>under one roof</em> in Lahore</h1>
         <p className="lead" style={{ marginTop: 20 }}>Doctors Hospital &amp; Medical Centre is a tertiary-care multi-specialty hospital in Johar Town — 200+ specialities, robotic surgery, advanced imaging and a 24/7 emergency department.</p>
@@ -45,14 +51,8 @@ export default function Home() {
           <a className="btn btn-white" href={HOSPITAL.phoneHref}><Icon name="phone" size={19} /> {HOSPITAL.phone}</a>
         </div>
         <div className="hero-trust"><span>✓ 24/7 Emergency &amp; ambulance</span><span>✓ {DOCTORS.length}+ consultants</span><span>✓ Canal Bank, Johar Town</span></div>
-      </div>
-      <div className="hero-photo reveal">
-        <img className="main" src={IMG.hero} srcSet={`${IMG.heroSm} 760w, ${IMG.hero} 1400w`} sizes="(max-width:860px) 94vw, 620px"
-          alt="DHMC medical team caring for a patient in the intensive care unit" width="1400" height="1050" fetchPriority="high" />
-        <img className="inset" src={IMG.aerial} alt="Aerial view of Doctors Hospital & Medical Centre, Johar Town, Lahore" width="720" height="450" />
-        <div className="hero-badge"><span className="dot" /><span>Emergency open now<small>24/7 · {HOSPITAL.phone}</small></span></div>
-      </div>
-    </div></section>
+      </div></div>
+    </section>
 
     <div className="wrap quick"><div className="quick-card">
       {[['/book', 'cal', 'Book appointment', 'Request a consultant visit'], ['/doctors', 'users', 'Find a doctor', `${DOCTORS.length} consultants listed`], ['/lab-packages', 'flask', 'Lab packages', 'Health screening panels'], ['/emergency', 'ambulance', 'Emergency', '24/7 · ALS / BLS ambulance']].map(([to, icon, t, s]) => (
@@ -72,7 +72,7 @@ export default function Home() {
         <Link className="btn btn-pine" to="/about">Our story, mission &amp; vision <Icon name="arrow" size={17} /></Link>
       </Reveal>
       <Reveal delay={120}>
-        <div className="page-hero-img"><img src={IMG.aerial2} alt="Doctors Hospital campus on Canal Bank, Johar Town, Lahore" loading="lazy" width="720" height="450" /></div>
+        <div className="page-hero-img"><img src={IMG.aerial2} alt="Doctors Hospital campus on Canal Bank, Johar Town, Lahore" loading="lazy" width="720" height="540" /></div>
         <div className="stats" style={{ marginTop: 20 }}>
           {STATS.map(s => <div className="stat" key={s.label}><i /><Counter value={s.value} /><span>{s.label}</span></div>)}
         </div>
@@ -96,7 +96,7 @@ export default function Home() {
       </div>
       <div className="grid3">{FACILITY_CARDS.map(([img, t, s], i) => (
         <Reveal key={t} delay={i * 60}><article className="card photo-card">
-          <div className="ph"><img src={img} alt={t + ' at Doctors Hospital Lahore'} loading="lazy" width="1000" height="750" /><span className="tag">{t}</span></div>
+          <div className="ph"><img src={img} alt={t + ' at Doctors Hospital Lahore'} loading="lazy" width="1000" height="625" /><span className="tag">{t}</span></div>
           <div className="body"><div className="qicon"><Icon name={deptIcon(t)} /></div><h3>{t}</h3><p>{s}</p></div>
         </article></Reveal>))}
       </div>
@@ -125,7 +125,7 @@ export default function Home() {
       <div className="gallery">
         {GALLERY.map(([img, cap, wide]) => (
           <figure key={cap} className={wide ? 'wide' : ''}>
-            <img src={img} alt={cap} loading="lazy" width="1000" height="750" /><figcaption>{cap}</figcaption>
+            <img src={img} alt={cap} loading="lazy" width="1000" height="625" /><figcaption>{cap}</figcaption>
           </figure>))}
       </div>
     </div></section>
@@ -173,7 +173,7 @@ export default function Home() {
       </div>
       <div className="grid3">{NEWS.slice(0, 3).map((n, i) => (
         <Reveal key={n.title} delay={i * 70}><article className="card photo-card">
-          <div className="ph"><img src={NEWS_IMAGES[i % NEWS_IMAGES.length]} alt="" loading="lazy" width="1000" height="750" /><span className="tag">Health article</span></div>
+          <div className="ph"><img src={NEWS_IMAGES[i % NEWS_IMAGES.length]} alt="" loading="lazy" width="1000" height="625" /><span className="tag">Health article</span></div>
           <div className="body"><h3>{n.title}</h3><p>{n.summary}</p>
           <Link className="more" to="/news">Read more <Icon name="arrow" size={15} /></Link></div>
         </article></Reveal>))}

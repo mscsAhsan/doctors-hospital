@@ -35,7 +35,7 @@ export function DepartmentDetail() {
     <PageHero eyebrow="Department" title={d.name} lead={d.summary} />
     <section className="section"><div className="wrap split" style={{ alignItems: 'start' }}>
       <div>
-        <div className="page-hero-img"><img src={deptImage(d)} alt={d.name + ' at Doctors Hospital Lahore'} width="1000" height="750" /></div>
+        <div className="page-hero-img"><img src={deptImage(d)} alt={d.name + ' at Doctors Hospital Lahore'} width="1000" height="625" /></div>
         {d.services?.length > 0 && <><h3 style={{ margin: '30px 0 6px' }}>Services &amp; treatments</h3>
           <ul className="checks">{d.services.map(s => <li key={s}>{s}</li>)}</ul></>}
         <div className="notice">For appointments in {d.name}, request a visit online or call <b>{HOSPITAL.phone}</b>. In an emergency, our department is open 24/7.</div>

@@ -56,7 +56,7 @@ export function DoctorProfile() {
     <section className="section"><div className="wrap split" style={{ alignItems: 'start' }}>
       <div className="panel" style={{ textAlign: 'center' }}>
         {photo
-          ? <img src={photo} alt={d.name} width="560" height="700" style={{ width: 'min(320px,100%)', aspectRatio: '4/4.4', objectFit: 'cover', objectPosition: 'top center', borderRadius: 26, margin: '0 auto 20px' }} />
+          ? <img src={photo} alt={d.name} width="560" height="700" style={{ width: 'min(320px,100%)', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '50% 16%', borderRadius: 26, margin: '0 auto 20px' }} />
           : <div className="avatar" style={{ width: 168, height: 168, margin: '0 auto 20px', borderRadius: 32 }}><Avatar name={d.name} size={168} /></div>}
         <h3>{d.name}</h3><p style={{ color: 'var(--emerald)', fontWeight: 800 }}>{d.department}</p>
         {d.qualifications && <p className="lead" style={{ fontSize: '1rem' }}>{d.qualifications}</p>}
