@@ -1,44 +1,67 @@
 import { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { DOCTORS, HOSPITAL, docById } from '../data';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { HOSPITAL, docById, doctorImage } from '../data';
 import { Avatar, DoctorCard, Icon, PageHero } from '../components';
-
-const specialties = [...new Set(DOCTORS.map(d => d.department).filter(Boolean))].sort();
+import { useStore } from '../store';
 
 export function Doctors() {
-  const [q, setQ] = useState(''); const [spec, setSpec] = useState('All');
-  const list = useMemo(() => DOCTORS.filter(d =>
-    (spec === 'All' || d.department === spec) &&
-    (d.name + d.specialty + d.department + d.qualifications).toLowerCase().includes(q.toLowerCase())), [q, spec]);
+  const { doctors } = useStore();
+  const [params] = useSearchParams();
+  const [q, setQ] = useState(params.get('q') || '');
+  const [spec, setSpec] = useState('All');
+  const [sort, setSort] = useState('featured');
+  const [shown, setShown] = useState(24);
+  const specialties = useMemo(() => [...new Set(doctors.map(d => d.department).filter(Boolean))].sort(), [doctors]);
+  const list = useMemo(() => {
+    const out = doctors.filter(d =>
+      (spec === 'All' || d.department === spec) &&
+      (d.name + d.specialty + d.department + d.qualifications).toLowerCase().includes(q.toLowerCase()));
+    if (sort === 'az') out.sort((a, b) => a.name.localeCompare(b.name));
+    else if (sort === 'dept') out.sort((a, b) => (a.department || '').localeCompare(b.department || '') || a.name.localeCompare(b.name));
+    else out.sort((a, b) => (doctorImage(b) ? 1 : 0) - (doctorImage(a) ? 1 : 0));
+    return out;
+  }, [doctors, q, spec, sort]);
   return <>
-    <PageHero eyebrow="Our consultants" title={<>Find a <em>doctor</em></>} lead={`Search ${DOCTORS.length} DHMC consultants by name, specialty or qualification. Clinic timings are shown where published.`} />
+    <PageHero eyebrow="Our consultants" title={<>Find a <em>doctor</em></>} lead={`Search ${doctors.length} DHMC consultants by name, specialty or qualification. Clinic timings are shown where published.`} />
     <section className="section"><div className="wrap">
       <div className="searchbar">
-        <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search by doctor name or specialty…" aria-label="Search doctors" />
-        <select value={spec} onChange={e => setSpec(e.target.value)} aria-label="Filter by specialty">
-          <option>All</option>{specialties.map(s => <option key={s}>{s}</option>)}
+        <input value={q} onChange={e => { setQ(e.target.value); setShown(24); }} placeholder="Search by doctor name or specialty…" aria-label="Search doctors" />
+        <select value={spec} onChange={e => { setSpec(e.target.value); setShown(24); }} aria-label="Filter by department">
+          <option value="All">All departments</option>{specialties.map(s => <option key={s}>{s}</option>)}
+        </select>
+        <select value={sort} onChange={e => setSort(e.target.value)} aria-label="Sort doctors" style={{ flex: '0 1 210px' }}>
+          <option value="featured">Featured first</option>
+          <option value="az">Name A–Z</option>
+          <option value="dept">By department</option>
         </select>
       </div>
-      <p style={{ color: 'var(--slate)', fontWeight: 600 }}>{list.length} consultant{list.length !== 1 ? 's' : ''} found</p>
-      {list.length ? <div className="grid4">{list.slice(0, 60).map(d => <DoctorCard key={d.id} d={d} />)}</div>
+      <p style={{ color: 'var(--slate)', fontWeight: 600 }}>{list.length} consultant{list.length !== 1 ? 's' : ''} found{spec !== 'All' ? ` in ${spec}` : ''}</p>
+      {list.length ? <div className="grid4">{list.slice(0, shown).map(d => <DoctorCard key={d.id} d={d} />)}</div>
         : <div className="notice">No consultant matches your search. Call {HOSPITAL.phone} for guidance.</div>}
-      {list.length > 60 && <p className="lead" style={{ marginTop: 22 }}>Showing first 60 — refine your search to see more.</p>}
+      {list.length > shown && <div style={{ textAlign: 'center', marginTop: 34 }}>
+        <button className="btn btn-pine" onClick={() => setShown(shown + 24)}>Show more consultants ({list.length - shown} remaining)</button>
+      </div>}
     </div></section>
   </>;
 }
 
 export function DoctorProfile() {
   const { id } = useParams(); const d = docById(id);
+  const { doctors } = useStore();
   if (!d) return <section className="section"><div className="wrap"><h2>Doctor not found</h2><Link className="btn btn-pine" to="/doctors">All doctors</Link></div></section>;
-  const related = DOCTORS.filter(x => x.id !== d.id && x.department === d.department).slice(0, 4);
+  const related = doctors.filter(x => x.id !== d.id && x.department === d.department).slice(0, 4);
+  const photo = doctorImage(d);
   return <>
     <PageHero eyebrow={d.department || 'Consultant'} title={d.name} lead={d.specialty} />
     <section className="section"><div className="wrap split" style={{ alignItems: 'start' }}>
       <div className="panel" style={{ textAlign: 'center' }}>
-        <div className="avatar" style={{ width: 168, height: 168, margin: '0 auto 20px', borderRadius: 32 }}><Avatar name={d.name} size={168} /></div>
+        {photo
+          ? <img src={photo} alt={d.name} width="560" height="700" style={{ width: 'min(320px,100%)', aspectRatio: '4/4.4', objectFit: 'cover', objectPosition: 'top center', borderRadius: 26, margin: '0 auto 20px' }} />
+          : <div className="avatar" style={{ width: 168, height: 168, margin: '0 auto 20px', borderRadius: 32 }}><Avatar name={d.name} size={168} /></div>}
         <h3>{d.name}</h3><p style={{ color: 'var(--emerald)', fontWeight: 800 }}>{d.department}</p>
         {d.qualifications && <p className="lead" style={{ fontSize: '1rem' }}>{d.qualifications}</p>}
-        <Link className="btn btn-gold" to={`/book?doctor=${d.id}`} style={{ marginTop: 12 }}><Icon name="cal" size={18} /> Book appointment</Link>
+        <Link className="btn btn-gold" to={`/book?doctor=${d.id}`} style={{ marginTop: 12 }}><Icon name="cal" size={18} /> Book with this doctor</Link>
+        <p style={{ color: 'var(--slate)', fontSize: '.88rem', marginTop: 14 }}>Or call <a href={HOSPITAL.phoneHref} style={{ fontWeight: 800, color: 'var(--tealdark)' }}>{HOSPITAL.phone}</a></p>
       </div>
       <div>
         <h3 style={{ marginBottom: 16 }}>Clinic information</h3>

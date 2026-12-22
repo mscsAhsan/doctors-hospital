@@ -91,3 +91,32 @@ export const FAQS = extracted.faqs?.length ? extracted.faqs : [
 export const CONFLICTS = extracted.conflicts || [];
 export const deptBySlug = s => DEPARTMENTS.find(d => d.slug === s);
 export const docById = id => DOCTORS.find(d => d.id === id);
+
+/* Original DHMC photography extracted from the hospital's own website mirror
+   (doctorshospital.com.pk/wp-content/uploads), resized + WebP-optimized. */
+export const IMG = {
+  hero: '/images/hero-care.webp', heroSm: '/images/hero-care-sm.webp',
+  aerial: '/images/hospital-aerial.webp', aerial2: '/images/hospital-aerial-2.webp',
+  careTeam: '/images/care-team.webp', cathLab: '/images/cath-lab.webp',
+  robotic: '/images/robotic.webp', theatre: '/images/theatre.webp',
+  imaging: '/images/imaging.webp', icu: '/images/icu.webp', lab: '/images/lab.webp',
+  pathology: '/images/pathology.webp', pediatrics: '/images/pediatrics.webp',
+  pharmacy: '/images/pharmacy.webp', suite: '/images/suite.webp', room: '/images/room.webp',
+  emergency: '/images/emergency.webp', emergencySign: '/images/emergency-sign.webp',
+  bloodBank: '/images/blood-bank.webp', cafeteria: '/images/cafeteria.webp',
+  records: '/images/records.webp', map: '/images/map.webp',
+  newsPneumonia: '/images/news-pneumonia.webp', building: '/images/building-banner.webp',
+};
+export const DOCTOR_IMAGES = {"doc-4":"/images/doctors/doc-4.webp","doc-6":"/images/doctors/doc-6.webp","doc-8":"/images/doctors/doc-8.webp","doc-13":"/images/doctors/doc-13.webp","doc-14":"/images/doctors/doc-14.webp","doc-18":"/images/doctors/doc-18.webp","doc-20":"/images/doctors/doc-20.webp","doc-25":"/images/doctors/doc-25.webp","doc-26":"/images/doctors/doc-26.webp","doc-30":"/images/doctors/doc-30.webp","doc-34":"/images/doctors/doc-34.webp","doc-37":"/images/doctors/doc-37.webp","doc-41":"/images/doctors/doc-41.webp","doc-49":"/images/doctors/doc-49.webp","doc-51":"/images/doctors/doc-51.webp","doc-64":"/images/doctors/doc-64.webp","doc-65":"/images/doctors/doc-65.webp","doc-76":"/images/doctors/doc-76.webp","doc-81":"/images/doctors/doc-81.webp","doc-84":"/images/doctors/doc-84.webp","doc-86":"/images/doctors/doc-86.webp","doc-92":"/images/doctors/doc-92.webp","doc-100":"/images/doctors/doc-100.webp","doc-101":"/images/doctors/doc-101.webp","doc-102":"/images/doctors/doc-102.webp","doc-106":"/images/doctors/doc-106.webp","doc-115":"/images/doctors/doc-115.webp","doc-120":"/images/doctors/doc-120.webp","doc-122":"/images/doctors/doc-122.webp"};
+export const doctorImage = d => DOCTOR_IMAGES[d?.id] || null;
+const DEPT_IMG = [
+  [/robot/, IMG.robotic], [/cardio|heart|vascular/, IMG.cathLab],
+  [/radio|imaging|diagnos/, IMG.imaging], [/lab|patho/, IMG.lab],
+  [/pediatr|neonat/, IMG.pediatrics], [/emergency/, IMG.emergency],
+  [/cancer|oncol/, IMG.careTeam], [/obstet|gyne|women/, IMG.careTeam],
+  [/ortho|spine|trauma/, IMG.theatre], [/surg|anesthesia|transplant/, IMG.theatre],
+  [/nephro|kidney|dialysis|urolog/, IMG.icu], [/gastro|hepat|liver/, IMG.careTeam],
+  [/primary|internal|nutrition|psych|derm|neuro|rheum|diabet|endocrin|pulmon|hemat|infect/, IMG.careTeam],
+];
+export const deptImage = d => { const n = (d?.name || '').toLowerCase(); const hit = DEPT_IMG.find(([re]) => re.test(n)); return hit ? hit[1] : IMG.aerial; };
+export const NEWS_IMAGES = [IMG.lab, IMG.newsPneumonia, IMG.emergency, IMG.careTeam, IMG.imaging, IMG.pediatrics, IMG.pharmacy, IMG.pathology, IMG.icu, IMG.room, IMG.aerial2, IMG.cathLab];

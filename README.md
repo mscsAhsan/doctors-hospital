@@ -8,7 +8,7 @@ departments, Services & Facilities grouped Critical care / Diagnostics /
 Patient services, Doctors and Patient Services sub-menus, prominent Book
 Appointment CTA, serif-italic section headlines, stat row, centres of
 excellence, consultants, patient-portal section, rich footer columns) on a
-white background with a professional navy (#0B3556) + teal (#0E7C86) palette.
+white/ivory background with a premium deep-navy + teal + gold-accent palette, serif-italic headlines, rounded photo cards and scroll-reveal animations (v3).
 DHMC's own branding and real data only — no Shalamar content or assets.
 
 ## Run
@@ -35,9 +35,21 @@ npm run preview
   AI assistant chat (canned, safety rules) + live-chat handoff to inbox.
 - Data seeded in `src/data-extracted.json` (extracted from the mirror) merged in
   `src/data.js`; booking/portal/admin sync via localStorage. Demo rows are labelled.
-- **SVG-only visuals** — no photos. To use real photos later, replace the `Scene`
-  and `Avatar` components in `src/components.jsx` with `<img>` tags pointing at
-  optimized WebP files in `public/images/`.
+- **Original DHMC photography** (v3, at the owner's request): hero clinical
+  photo + aerial hospital inset, department/facility/lab/news images, gallery,
+  and 29 real consultant portraits matched by name — all extracted from the
+  hospital's own website mirror (`doctorshospital.com.pk/wp-content/uploads`),
+  resized and converted to WebP in `public/images/` (~1.7 MB total, lazy-loaded
+  below the fold, hero uses srcset). Doctors without a matched photo keep an
+  SVG avatar. No Shalamar or third-party images are used.
+- Functionalities (v3): global header search (doctors/departments/lab, keyboard
+  navigation), hero doctor search, consultant carousel + animated counters,
+  doctor finder sort/filter/load-more, booking with progress bar, live summary,
+  date chips and slots matched to published clinic timings, portal reschedule/
+  cancel with status timeline and demo report download, lab package search with
+  expandable test lists and a home-sampling request form, admin appointment
+  search/filter plus department AND doctor visibility toggles reflected
+  publicly, smarter chat routing by doctor/department name, back-to-top.
 
 ## Data notes / conflicts in source
 - Beds: site states both **175+** (stats/footer) and **250-bed** (about intro).

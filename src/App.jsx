@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { Chat, Footer, Header, MobileBar } from './components';
+import { BackTop, Chat, Footer, Header, MobileBar } from './components';
 const Home = lazy(() => import('./pages/Home'));
 const Departments = lazy(() => import('./pages/Departments').then(m => ({ default: m.Departments })));
 const DepartmentDetail = lazy(() => import('./pages/Departments').then(m => ({ default: m.DepartmentDetail })));
@@ -41,6 +41,6 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense></main>
-    <Footer /><MobileBar /><Chat />
+    <Footer /><MobileBar /><Chat /><BackTop />
   </>;
 }

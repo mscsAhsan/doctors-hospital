@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ABOUT, FAQS, FACILITIES, HOSPITAL, LAB_PACKAGES, MORE_STATS, NEWS, STATS } from '../data';
-import { FaqList, Icon, PageHero, Scene, SectionHead } from '../components';
+import { ABOUT, FAQS, FACILITIES, HOSPITAL, IMG, LAB_PACKAGES, MORE_STATS, NEWS, NEWS_IMAGES, STATS } from '../data';
+import { FaqList, Icon, PageHero, SectionHead, deptIcon } from '../components';
 import { useStore } from '../store';
 
 export function About() {
@@ -15,7 +15,7 @@ export function About() {
         </div>
       </div>
       <div>
-        <div className="scene" style={{ margin: 0 }}><Scene seed="DHMC building" label="Canal Bank, Johar Town" height={320} /></div>
+        <div className="page-hero-img"><img src={IMG.aerial} alt="Aerial view of Doctors Hospital & Medical Centre, Johar Town, Lahore" width="720" height="450" /></div>
         <div className="card" id="quality" style={{ marginTop: 22 }}><div className="qicon"><Icon name="shield" /></div>
           <h3>Quality &amp; safety</h3><p>Continuous quality improvement, American &amp; British Board-Certified doctors, trained nurses and paramedical staff, and ongoing investment in new health technology.</p></div>
         <div className="card" id="group" style={{ marginTop: 18 }}><div className="qicon"><Icon name="users" /></div>
@@ -24,22 +24,72 @@ export function About() {
     </div></section>
     <section className="section" id="facilities" style={{ background: 'var(--mint)' }}><div className="wrap">
       <SectionHead eyebrow="Our facilities" title={<>Everything under <em>one roof</em></>} />
-      <div className="grid3">{FACILITIES.map(f => <article className="card" key={f.name}><h3>{f.name}</h3><p>{f.summary}</p></article>)}</div>
+      <div className="grid3">{FACILITIES.map(f => <article className="card" key={f.name}><div className="qicon"><Icon name={deptIcon(f.name)} /></div><h3>{f.name}</h3><p>{f.summary}</p></article>)}</div>
     </div></section>
   </>;
 }
 
 export function LabPackages() {
+  const { addMessage, showToast } = useStore();
+  const [q, setQ] = useState(''); const [open, setOpen] = useState('');
+  const [sample, setSample] = useState(null);
+  const [form, setForm] = useState({ name: '', phone: '', address: '', date: '' }); const [err, setErr] = useState('');
+  const list = LAB_PACKAGES.filter(p => (p.name + p.tests.join(' ')).toLowerCase().includes(q.toLowerCase()));
+  const submitSample = e => {
+    e.preventDefault();
+    if (form.name.trim().length < 3 || !/^[\d+\-\s]{10,}$/.test(form.phone) || form.address.trim().length < 8) {
+      setErr('Please enter your name, a valid phone number and your home address.'); return;
+    }
+    addMessage({ from: form.name, text: `Home sampling request: ${sample.name} on ${form.date || 'earliest available'} at ${form.address} (Phone: ${form.phone})` });
+    setSample(null); setErr(''); showToast('Home sampling requested — laboratory will call to confirm');
+  };
   return <>
     <PageHero eyebrow="Laboratory services" title={<>Lab health <em>packages</em></>} lead="Health screening panels at better rates for your whole family. Regular screening helps catch health issues early. Home sampling: 0316 4633 637." />
     <section className="section"><div className="wrap">
-      <div className="grid3">{LAB_PACKAGES.map(p => <article className="card pkg" key={p.name}>
+      <div className="split" style={{ marginBottom: 44 }}>
+        <div className="page-hero-img"><img src={IMG.lab} alt="DHMC laboratory samples ready for testing" loading="lazy" width="1200" height="900" /></div>
+        <div>
+          <SectionHead eyebrow="Home sampling" title={<>Tests at your <em>doorstep</em></>} lead="Request home sample collection for any package — our laboratory team will call to confirm your slot and fasting instructions." />
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: -14 }}>
+            <a className="btn btn-gold" href="tel:+923164633637"><Icon name="phone" size={18} /> 0316 4633 637</a>
+            <Link className="btn btn-ghost" to="/book">Book a visit instead</Link>
+          </div>
+        </div>
+      </div>
+      <div className="searchbar"><input value={q} onChange={e => setQ(e.target.value)} placeholder="Search packages or tests — e.g. executive, CBC, thyroid…" aria-label="Search lab packages" /></div>
+      {list.length ? <div className="grid3">{list.map(p => <article className="card pkg" key={p.name}>
         <div className="qicon"><Icon name="flask" /></div><h3>{p.name}</h3>
-        <ul>{p.tests.map(t => <li key={t}>{t}</li>)}</ul>
-        <Link className="btn btn-pine btn-sm" to="/book" style={{ marginTop: 18 }}>Book this package</Link>
+        <p style={{ margin: '6px 0 0' }}>{p.tests.length} tests included</p>
+        <div className="tests" style={{ maxHeight: open === p.name ? 640 : 118 }}>
+          <ul>{p.tests.map(t => <li key={t}>{t}</li>)}</ul>
+        </div>
+        <button className="more" style={{ background: 'none', border: 0, padding: 0 }} onClick={() => setOpen(open === p.name ? '' : p.name)}>
+          {open === p.name ? 'Show fewer tests' : 'See full test list'}</button>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 16 }}>
+          <button className="btn btn-gold btn-sm" onClick={() => { setSample(p); setErr(''); }}>Book home sampling</button>
+          <Link className="btn btn-ghost btn-sm" to="/book">Visit hospital</Link>
+        </div>
       </article>)}</div>
+      : <div className="notice">No package matches “{q}”. Call {HOSPITAL.phone} for individual tests.</div>}
       <div className="notice" style={{ marginTop: 28 }}>Package prices are confirmed by the laboratory — call <b>{HOSPITAL.phone}</b> for current rates and fasting instructions before your test.</div>
     </div></section>
+    {sample && <div className="modal-overlay" onClick={() => setSample(null)}>
+      <form className="modal" onClick={e => e.stopPropagation()} onSubmit={submitSample} aria-label="Book home sampling">
+        <div className="eyebrow">Home sampling</div>
+        <h3 style={{ fontSize: '1.55rem', margin: '12px 0 6px' }}>{sample.name}</h3>
+        <p style={{ color: 'var(--slate)', marginTop: 0 }}>{sample.tests.length} tests · Laboratory will call to confirm. Or call 0316 4633 637.</p>
+        {[['name', 'Patient full name', 'e.g. Muhammad Ahmad'], ['phone', 'Mobile number', '03xx-xxxxxxx'], ['address', 'Home address', 'House, street, area, Lahore']].map(([k, label, ph]) => (
+          <div className="field" key={k}><label>{label}</label>
+            <input value={form[k]} placeholder={ph} onChange={e => setForm({ ...form, [k]: e.target.value })} /></div>))}
+        <div className="field"><label>Preferred date</label>
+          <input type="date" min={new Date().toISOString().slice(0, 10)} value={form.date} onChange={e => setForm({ ...form, date: e.target.value })} /></div>
+        {err && <p className="field"><span className="err">{err}</span></p>}
+        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 8 }}>
+          <button className="btn btn-gold" type="submit">Request home sampling</button>
+          <button className="btn btn-ghost" type="button" onClick={() => setSample(null)}>Cancel</button>
+        </div>
+      </form>
+    </div>}
   </>;
 }
 
@@ -63,7 +113,7 @@ export function Emergency() {
           </ul>
           <a className="btn btn-gold" href={HOSPITAL.phoneHref}><Icon name="phone" size={18} /> Call {HOSPITAL.phone}</a>
         </div>
-        <div className="scene" style={{ margin: 0 }}><Scene seed="emergency ambulance" label="24/7 Emergency" height={340} /></div>
+        <div className="page-hero-img"><img src={IMG.emergency} alt="DHMC emergency care nurse preparing treatment" loading="lazy" width="1000" height="750" /></div>
       </div>
     </div></section>
   </>;
@@ -73,9 +123,9 @@ export function News() {
   return <>
     <PageHero eyebrow="Health & wellness" title={<>News &amp; <em>health articles</em></>} lead="Health guidance from Doctors Hospital specialists — because taking care of a problem early beats dealing with complications later." />
     <section className="section"><div className="wrap">
-      {NEWS.length ? <div className="grid3">{NEWS.map(n => <article className="card" key={n.title}>
-        <div className="scene"><Scene seed={n.title} height={180} /></div>
-        <span className="chip">DHMC article</span><h3 style={{ marginTop: 14 }}>{n.title}</h3><p>{n.summary}</p></article>)}</div>
+      {NEWS.length ? <div className="grid3">{NEWS.map((n, i) => <article className="card photo-card" key={n.title}>
+        <div className="ph"><img src={NEWS_IMAGES[i % NEWS_IMAGES.length]} alt="" loading="lazy" width="1000" height="750" /><span className="tag">DHMC article</span></div>
+        <div className="body"><h3>{n.title}</h3><p>{n.summary}</p></div></article>)}</div>
         : <div className="notice">Articles are being updated. Visit doctorshospital.com.pk for the latest.</div>}
       <div id="faqs" style={{ marginTop: 60 }}><SectionHead eyebrow="Common questions" title={<>Frequently asked <em>questions</em></>} />
         <FaqList items={FAQS} /></div>
@@ -96,7 +146,7 @@ export function Contact() {
     <PageHero eyebrow="Contact" title={<>At the heart of <em>Lahore</em></>} lead="Easy access from every part of the city. Open 24 hours, every day." />
     <section className="section"><div className="wrap split" style={{ alignItems: 'start' }}>
       <div>
-        <div className="scene" style={{ margin: 0 }}><Scene seed="map Johar Town" label="Canal Bank, Johar Town" height={300} /></div>
+        <div className="page-hero-img"><img src={IMG.map} alt="Map showing Doctors Hospital at Canal Bank, Johar Town, Lahore" loading="lazy" width="546" height="409" /></div>
         <div className="grid2" style={{ marginTop: 22 }}>
           <article className="card"><div className="qicon"><Icon name="pin" /></div><h3>Address</h3><p>{HOSPITAL.address}</p></article>
           <article className="card"><div className="qicon"><Icon name="phone" /></div><h3>Phone</h3><p>{HOSPITAL.phone}<br />042-35302701-14<br />Robotic surgery: {HOSPITAL.roboticPhone}</p></article>

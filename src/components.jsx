@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { HOSPITAL } from './data';
+import { DEPARTMENTS, DOCTORS, HOSPITAL, LAB_PACKAGES, deptImage, doctorImage } from './data';
 import { useStore } from './store';
 
 const PATHS = {
@@ -84,6 +84,33 @@ export function Avatar({ name, size = 96 }) {
 export const SectionHead = ({ eyebrow, title, lead }) => (
   <div className="section-head"><div className="eyebrow">{eyebrow}</div><h2>{title}</h2>{lead && <p className="lead">{lead}</p>}</div>
 );
+export function Reveal({ children, delay = 0, className = '' }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); } }), { threshold: .12 });
+    io.observe(el); return () => io.disconnect();
+  }, []);
+  return <div ref={ref} className={`rv ${className}`} style={{ transitionDelay: delay + 'ms' }}>{children}</div>;
+}
+export function Counter({ value }) {
+  const ref = useRef(null); const [shown, setShown] = useState(value);
+  useEffect(() => {
+    const m = String(value).match(/^([\d,]+)(.*)$/); if (!m) return;
+    const target = parseInt(m[1].replace(/,/g, ''), 10); if (!target || target < 20) return;
+    const el = ref.current; let raf;
+    const io = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      const t0 = performance.now();
+      const tick = t => { const k = Math.min(1, (t - t0) / 1500); const e = 1 - Math.pow(1 - k, 3);
+        setShown(Math.round(target * e).toLocaleString('en-US') + m[2]); if (k < 1) raf = requestAnimationFrame(tick); };
+      raf = requestAnimationFrame(tick);
+    }, { threshold: .4 });
+    if (el) io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [value]);
+  return <b ref={ref}>{shown}</b>;
+}
 export const PageHero = ({ eyebrow, title, lead }) => (
   <section className="page-hero"><div className="wrap reveal"><div className="eyebrow" >{eyebrow}</div><h1 style={{ margin: '14px 0 12px' }}>{title}</h1>{lead && <p className="lead">{lead}</p>}</div></section>
 );
@@ -95,7 +122,8 @@ export function FaqList({ items }) {
 }
 export const DoctorCard = ({ d }) => (
   <article className="card doc-card">
-    <div className="avatar"><Avatar name={d.name} /></div>
+    {doctorImage(d) ? <img className="doc-photo" src={doctorImage(d)} alt={d.name} loading="lazy" width="560" height="700" />
+      : <div className="avatar"><Avatar name={d.name} /></div>}
     <div className="spec">{d.department || d.specialty}</div>
     <h3 style={{ margin: '7px 0' }}>{d.name}</h3>
     {d.qualifications && <p className="qual">{d.qualifications}</p>}
@@ -107,10 +135,13 @@ export const DoctorCard = ({ d }) => (
   </article>
 );
 export const DeptCard = ({ d }) => (
-  <article className="card">
-    <div className="qicon"><Icon name={deptIcon(d.name)} /></div>
-    <h3>{d.name}</h3><p>{d.summary}</p>
-    <Link className="more" to={`/departments/${d.slug}`}>Explore department <Icon name="arrow" size={16} /></Link>
+  <article className="card photo-card">
+    <div className="ph"><img src={deptImage(d)} alt={d.name + ' at Doctors Hospital Lahore'} loading="lazy" width="1000" height="750" /><span className="tag">{d.name}</span></div>
+    <div className="body">
+      <div className="qicon"><Icon name={deptIcon(d.name)} /></div>
+      <h3>{d.name}</h3><p>{d.summary}</p>
+      <Link className="more" to={`/departments/${d.slug}`}>Explore department <Icon name="arrow" size={16} /></Link>
+    </div>
   </article>
 );
 
@@ -164,6 +195,59 @@ const MENUS = [
     ['Contact us', '/contact', 'Phones, email & directions'],
   ] },
 ];
+
+export function GlobalSearch({ onClose }) {
+  const [q, setQ] = useState(''); const [idx, setIdx] = useState(0);
+  const nav = useNavigate(); const inputRef = useRef(null);
+  const { departments, doctors } = useStore();
+  useEffect(() => { inputRef.current?.focus(); }, []);
+  const query = q.trim().toLowerCase();
+  const groups = query.length < 2 ? [] : [
+    ['Doctors', doctors.filter(d => (d.name + d.department + d.specialty).toLowerCase().includes(query)).slice(0, 5)
+      .map(d => ({ label: d.name, sub: d.department || d.specialty, to: `/doctors/${d.id}`, img: doctorImage(d) }))],
+    ['Departments', departments.filter(d => (d.name + d.summary).toLowerCase().includes(query)).slice(0, 5)
+      .map(d => ({ label: d.name, sub: 'Department', to: `/departments/${d.slug}`, img: deptImage(d) }))],
+    ['Lab packages & services', [
+      ...LAB_PACKAGES.filter(p => p.name.toLowerCase().includes(query)).slice(0, 3).map(p => ({ label: p.name, sub: p.tests.length + ' tests · Lab package', to: '/lab-packages' })),
+      ...[['Book appointment', '/book'], ['Emergency & ambulance', '/emergency'], ['Patient portal', '/portal'], ['Lab packages', '/lab-packages']]
+        .filter(([l]) => l.toLowerCase().includes(query)).map(([label, to]) => ({ label, sub: 'Service', to })),
+    ]],
+  ].filter(([, items]) => items.length);
+  const flat = groups.flatMap(([, items]) => items);
+  const go = item => { if (!item) return; onClose(); nav(item.to); };
+  const onKey = e => {
+    if (e.key === 'Escape') onClose();
+    if (e.key === 'ArrowDown') { e.preventDefault(); setIdx(i => Math.min(flat.length - 1, i + 1)); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); setIdx(i => Math.max(0, i - 1)); }
+    if (e.key === 'Enter') go(flat[idx]);
+  };
+  let n = -1;
+  return <div className="search-overlay" onClick={onClose}>
+    <div className="search-box" role="dialog" aria-label="Search DHMC" onClick={e => e.stopPropagation()}>
+      <div className="s-input"><Icon name="search" size={22} />
+        <input ref={inputRef} value={q} onChange={e => { setQ(e.target.value); setIdx(0); }} onKeyDown={onKey}
+          placeholder="Search doctors, departments, lab packages…" aria-label="Search doctors, departments and services" />
+        <button className="search-btn" onClick={onClose} aria-label="Close search">✕</button></div>
+      <div className="search-results">
+        {query.length < 2 && <div className="s-empty">Try “cardiology”, a doctor’s name, or “executive checkup”.</div>}
+        {query.length >= 2 && !flat.length && <div className="s-empty">No matches for “{q}”. Call {HOSPITAL.phone} for guidance.</div>}
+        {groups.map(([title, items]) => <div key={title}><h6>{title}</h6>
+          {items.map(item => { n++; const my = n; return (
+            <button key={title + item.label} className={`s-result ${my === idx ? 'on' : ''}`} onMouseEnter={() => setIdx(my)} onClick={() => go(item)}>
+              {item.img ? <img src={item.img} alt="" loading="lazy" /> : <span className="qicon" style={{ width: 44, height: 44 }}><Icon name="cross" size={19} /></span>}
+              <span>{item.label}<small>{item.sub}</small></span>
+            </button>); })}
+        </div>)}
+      </div>
+    </div>
+  </div>;
+}
+export function BackTop() {
+  const [show, setShow] = useState(false);
+  useEffect(() => { const f = () => setShow(window.scrollY > 700); window.addEventListener('scroll', f, { passive: true }); f(); return () => window.removeEventListener('scroll', f); }, []);
+  return show ? <button className="back-top" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>↑</button> : null;
+}
+
 const Logo = ({ light = false }) => (
   <Link className="logo" to="/">
     <span className="logo-mark"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#fff" /></svg></span>
@@ -175,6 +259,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState('');
   const [mOpen, setMOpen] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
   const { departments } = useStore();
   const bySlug = Object.fromEntries(departments.map(d => [d.slug, d]));
   const closeAll = () => { setOpen(false); setOpenMenu(''); setMOpen(''); };
@@ -236,6 +321,7 @@ export function Header() {
         <span className="nav-item"><NavLink to="/news" className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>News</NavLink></span>
         <span className="nav-item"><NavLink to="/contact" className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>Contact</NavLink></span>
       </nav>
+      <button className="search-btn" aria-label="Search" onClick={() => setSearchOpen(true)}><Icon name="search" size={20} /></button>
       <Link className="btn btn-gold" to="/book"><Icon name="cal" size={18} /> Book appointment</Link>
       <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? '✕' : '☰'}</button>
     </div>
@@ -267,6 +353,7 @@ export function Header() {
       <div className="m-acc"><Link className="m-top" to="/portal" onClick={closeAll}>Patient Portal</Link></div>
       <Link className="btn btn-gold" to="/book" onClick={closeAll} style={{ width: '100%', marginTop: 16 }}><Icon name="cal" size={18} /> Book appointment</Link>
     </div></header>
+    {searchOpen && <GlobalSearch onClose={() => setSearchOpen(false)} />}
   </>;
 }
 export function Footer() {
@@ -313,18 +400,28 @@ export function Chat() {
   const nav = useNavigate(); const { addMessage, showToast } = useStore();
   const bodyRef = useRef(null);
   useEffect(() => { bodyRef.current?.scrollTo({ top: 99999 }); }, [msgs, open]);
+  const [typing, setTyping] = useState(false);
+  const resolve = t => {
+    const low = t.toLowerCase();
+    const doc = DOCTORS.find(d => low.includes(d.name.replace(/^Dr\.?\s*/i, '').toLowerCase()));
+    if (doc) return `${doc.name} — ${doc.department || doc.specialty}.${doc.qualifications ? ' ' + doc.qualifications + '.' : ''}${doc.timings ? ' Clinic timings: ' + doc.timings + '.' : ''} You can book a visit from the Doctors page or call ${HOSPITAL.phone}.`;
+    const dept = DEPARTMENTS.find(d => low.includes(d.name.toLowerCase().split(/[\s&]+/)[0]) && d.name.length > 4);
+    if (dept && /(department|clinic|treatment|service|doctor|specialist|timing|book)/.test(low))
+      return `${dept.name}: ${dept.summary} Request an appointment online or call ${HOSPITAL.phone}.`;
+    const hit = REPLIES.find(([re]) => re.test(t));
+    return hit ? hit[1] : 'I can help with appointments, departments, doctors, lab packages and directions. For anything medical or urgent, please call 042 111 223 377 — I can’t diagnose or prescribe.';
+  };
   const send = raw => {
     const t = (raw ?? text).trim(); if (!t) return;
-    setText(''); setMsgs(m => [...m, { from: 'me', text: t }]);
-    const hit = REPLIES.find(([re]) => re.test(t));
-    setTimeout(() => setMsgs(m => [...m, { from: 'bot', text: hit ? hit[1] : 'I can help with appointments, departments, doctors, lab packages and directions. For anything medical or urgent, please call 042 111 223 377 — I can’t diagnose or prescribe.' }]), 450);
+    setText(''); setMsgs(m => [...m, { from: 'me', text: t }]); setTyping(true);
+    setTimeout(() => { setTyping(false); setMsgs(m => [...m, { from: 'bot', text: resolve(t) }]); }, 750);
   };
   const handoff = () => { addMessage({ from: 'Website visitor (live chat)', text: msgs.filter(m => m.from === 'me').map(m => m.text).join(' | ') || 'Requested live chat' }); showToast('Connected — our team will reply in the portal inbox (demo)'); nav('/portal'); };
   return <>
     {open && <div className="chat-panel" role="dialog" aria-label="DHMC assistant">
       <div className="chat-head"><b>DHMC Assistant</b><small>Appointments · Departments · Doctors</small></div>
-      <div className="chat-body" ref={bodyRef}>{msgs.map((m, i) => <div key={i} className={`msg ${m.from === 'me' ? 'me' : ''}`}>{m.text}</div>)}</div>
-      <div className="suggest">{['Book appointment', 'Find a doctor', 'Lab packages', 'Emergency'].map(s => <button key={s} onClick={() => send(s)}>{s}</button>)}
+      <div className="chat-body" ref={bodyRef}>{msgs.map((m, i) => <div key={i} className={`msg ${m.from === 'me' ? 'me' : ''}`}>{m.text}</div>)}{typing && <div className="msg typing" aria-label="Assistant is typing"><i /><i /><i /></div>}</div>
+      <div className="suggest">{['Book appointment', 'Cardiology department', 'Lab packages', 'Emergency', 'Clinic timings'].map(s => <button key={s} onClick={() => send(s)}>{s}</button>)}
         <button onClick={handoff}>Talk to our team</button></div>
       <form className="chat-foot" onSubmit={e => { e.preventDefault(); send(); }}>
         <input value={text} onChange={e => setText(e.target.value)} placeholder="Type your question…" aria-label="Chat message" />
