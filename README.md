@@ -78,5 +78,6 @@ npm run preview
 
 ## Limitations
 Front-end demo: no real backend/auth/payments; appointments/messages live in
-browser localStorage; chat is rule-based (no diagnosis/prescription; emergencies
-are directed to 042 111 223 377). Connect a real API before production use.
+browser localStorage; chat AI is rule-based (no diagnosis/prescription; emergencies
+are directed to 042 111 223 377); live chat and video calls are simulated
+demos (see above); billing shows no amounts because no prices were published. Connect a real API before production use.

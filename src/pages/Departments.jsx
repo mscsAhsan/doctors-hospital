@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { HOSPITAL, deptImage } from '../data';
-import { DEPT_GROUPS, DeptCard, DoctorCard, Icon, PageHero } from '../components';
+import { DEPT_GROUPS, DeptCard, DoctorRow, Icon, PageHero } from '../components';
 import { useStore } from '../store';
 
 export function Departments() {
@@ -33,8 +33,8 @@ export function DepartmentDetail() {
   const docs = allDocs.filter(doc => (doc.department + doc.specialty).toLowerCase().includes(key)).slice(0, 8);
   return <>
     <PageHero eyebrow="Department" title={d.name} lead={d.summary} />
-    <section className="section"><div className="wrap split" style={{ alignItems: 'start' }}>
-      <div>
+    <section className="section"><div className="wrap dept-layout">
+      <div className="dept-main">
         <div className="page-hero-img"><img src={deptImage(d)} alt={d.name + ' at Doctors Hospital Lahore'} width="1000" height="625" /></div>
         {d.services?.length > 0 && <><h3 style={{ margin: '30px 0 6px' }}>Services &amp; treatments</h3>
           <ul className="checks">{d.services.map(s => <li key={s}>{s}</li>)}</ul></>}
@@ -44,12 +44,16 @@ export function DepartmentDetail() {
           <Link className="btn btn-ghost" to="/departments">All departments</Link>
         </div>
       </div>
-      <div>
-        <h3 style={{ marginBottom: 18 }}>Consultants in this area</h3>
-        {docs.length ? <div style={{ display: 'grid', gap: 18 }}>{docs.map(doc => <DoctorCard key={doc.id} d={doc} />)}</div>
+      <aside className="dept-side">
+        <div className="dept-side-head">
+          <h3>Consultants in this area</h3>
+          <span className="chip">{docs.length} consultant{docs.length !== 1 ? 's' : ''}</span>
+        </div>
+        {docs.length ? <div className="doc-row-list">{docs.map(doc => <DoctorRow key={doc.id} d={doc} />)}</div>
           : <div className="card"><p>Consultant listings for this department are being updated. Please call {HOSPITAL.phone} for the current clinic schedule.</p>
             <Link className="btn btn-pine btn-sm" to="/doctors">Search all doctors</Link></div>}
-      </div>
+        {docs.length > 0 && <Link className="btn btn-ghost btn-sm" to="/doctors" style={{ marginTop: 16 }}>Search all 132 consultants</Link>}
+      </aside>
     </div></section>
   </>;
 }

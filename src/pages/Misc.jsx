@@ -40,7 +40,7 @@ export function LabPackages() {
     if (form.name.trim().length < 3 || !/^[\d+\-\s]{10,}$/.test(form.phone) || form.address.trim().length < 8) {
       setErr('Please enter your name, a valid phone number and your home address.'); return;
     }
-    addMessage({ from: form.name, text: `Home sampling request: ${sample.name} on ${form.date || 'earliest available'} at ${form.address} (Phone: ${form.phone})` });
+    addMessage({ from: form.name, kind: 'home-sampling', package: sample.name, phone: form.phone, date: form.date, address: form.address, text: `Home sampling request: ${sample.name} on ${form.date || 'earliest available'} at ${form.address} (Phone: ${form.phone})` });
     setSample(null); setErr(''); showToast('Home sampling requested — laboratory will call to confirm');
   };
   return <>

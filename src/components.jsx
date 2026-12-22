@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { DEPARTMENTS, DOCTORS, HOSPITAL, LAB_PACKAGES, deptImage, doctorImage } from './data';
 import { useStore } from './store';
 
@@ -28,6 +28,12 @@ const PATHS = {
   robot: 'M7 9h10v9H7z M12 9V5 M9 5h6 M10 13h.01 M14 13h.01 M10 16h4 M4 13v4 M20 13v4',
   ribbon: 'M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M9.5 11L7 20l5-2.6L17 20l-2.5-9',
   search: 'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12z M15.5 15.5L21 21',
+  mic: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z M5 11a7 7 0 0 0 14 0 M12 18v3',
+  video: 'M3 7h12v10H3z M15 10.5l6-3.5v10l-6-3.5',
+  volume: 'M4 10v4h4l5 4V6l-5 4z M16.5 9a4.5 4.5 0 0 1 0 6 M19 6.5a8 8 0 0 1 0 11',
+  bell: 'M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z M10 21a2.2 2.2 0 0 0 4 0',
+  card: 'M3 6h18v12H3z M3 10h18 M7 15h4',
+  send: 'M21 3L10 14 M21 3l-7 18-4-7-7-4z',
 };
 export const Icon = ({ name, size = 22 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={PATHS[name] || PATHS.cross} /></svg>
@@ -134,6 +140,26 @@ export const DoctorCard = ({ d }) => (
     </div>
   </article>
 );
+
+/* Compact horizontal doctor row — department sidebars / related lists.
+   Small photo left, details right; never a giant avatar card. */
+export const DoctorRow = ({ d }) => (
+  <article className="doc-row">
+    {doctorImage(d) ? <img className="doc-row-photo" src={doctorImage(d)} alt={d.name} loading="lazy" width="176" height="176" />
+      : <span className="doc-row-photo avatar"><Avatar name={d.name} size={88} /></span>}
+    <div className="doc-row-body">
+      <div className="spec">{d.department || d.specialty}</div>
+      <h4>{d.name}</h4>
+      {d.qualifications && <p className="qual">{d.qualifications}</p>}
+      {d.timings && <p className="qual"><Icon name="clock" size={14} /> {d.timings}</p>}
+      <div className="doc-row-actions">
+        <Link className="btn btn-pine btn-sm" to={`/doctors/${d.id}`}>View profile</Link>
+        <Link className="btn btn-ghost btn-sm" to={`/book?doctor=${d.id}`}>Book visit</Link>
+      </div>
+    </div>
+  </article>
+);
+
 export const DeptCard = ({ d }) => (
   <article className="card photo-card">
     <div className="ph"><img src={deptImage(d)} alt={d.name + ' at Doctors Hospital Lahore'} loading="lazy" width="1000" height="625" /><span className="tag">{d.name}</span></div>
@@ -260,33 +286,49 @@ export function Header() {
   const [openMenu, setOpenMenu] = useState('');
   const [mOpen, setMOpen] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
-  const { departments } = useStore();
+  const { departments, site } = useStore();
+  const { pathname } = useLocation();
+  const headerRef = useRef(null);
+  const closeTimer = useRef(null);
   const bySlug = Object.fromEntries(departments.map(d => [d.slug, d]));
   const closeAll = () => { setOpen(false); setOpenMenu(''); setMOpen(''); };
+  /* Submenu behaviour: opens on hover/click/focus, closes when the mouse
+     leaves (short grace delay + CSS hover bridge so moving into the menu
+     doesn't flicker), on outside click, Escape, and route change. */
+  const openNow = label => { clearTimeout(closeTimer.current); setOpenMenu(label); };
+  const closeSoon = () => { clearTimeout(closeTimer.current); closeTimer.current = setTimeout(() => setOpenMenu(''), 220); };
+  useEffect(() => { closeAll(); }, [pathname]);
   useEffect(() => {
     const onKey = e => { if (e.key === 'Escape') closeAll(); };
+    const onDown = e => { if (headerRef.current && !headerRef.current.contains(e.target)) setOpenMenu(''); };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onDown);
+    return () => { window.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onDown); clearTimeout(closeTimer.current); };
   }, []);
   const deptGroups = DEPT_GROUPS.map(([title, slugs]) => [title, slugs.map(s => bySlug[s]).filter(Boolean)]);
   return <>
+    {site?.announcementOn && site.announcement &&
+      <div className="announce" role="status"><div className="wrap"><Icon name="bell" size={16} /> {site.announcement}</div></div>}
     <div className="topbar"><div className="wrap">
       <a className="emg" href={HOSPITAL.phoneHref}><Icon name="phone" size={15} /> 24/7 Emergency&nbsp;{HOSPITAL.phone}</a>
       <a className="hide-m" href={`mailto:${HOSPITAL.email}`}><Icon name="mail" size={15} /> {HOSPITAL.email}</a>
-      <span className="hide-m" style={{ display: 'inline-flex', gap: 7, alignItems: 'center' }}><Icon name="pin" size={15} /> Canal Bank, Johar Town, Lahore</span>
+      <span className="hide-m" style={{ gap: 7, alignItems: 'center' }}><Icon name="pin" size={15} /> Canal Bank, Johar Town, Lahore</span>
       <span className="sp" />
       <Link className="util" to="/portal">Patient Portal</Link>
       <Link className="util hide-m" to="/emergency">Emergency</Link>
       <Link className="util hide-m" to="/admin">Admin</Link>
     </div></div>
-    <header className="nav"><div className="wrap">
+    <header className="nav" ref={headerRef}><div className="wrap">
       <Logo />
       <nav className="nav-links" aria-label="Main">
         <span className="nav-item"><NavLink to="/" end className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>Home</NavLink></span>
         {MENUS.map(menu => (
-          <span className={`nav-item ${menu.mega ? 'mega-item' : ''} ${openMenu === menu.label ? 'open' : ''}`} key={menu.label}>
+          <span className={`nav-item ${menu.mega ? 'mega-item' : ''} ${openMenu === menu.label ? 'open' : ''}`} key={menu.label}
+            onMouseEnter={() => openNow(menu.label)} onMouseLeave={closeSoon}
+            onFocus={() => openNow(menu.label)}
+            onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) closeSoon(); }}>
             <button type="button" className="nav-link" aria-haspopup="true" aria-expanded={openMenu === menu.label}
-              onClick={() => setOpenMenu(openMenu === menu.label ? '' : menu.label)}>
+              onClick={() => openNow(menu.label)}>
               {menu.label} <span className="chev">▾</span>
             </button>
             {menu.mega ? (
@@ -384,6 +426,7 @@ export const MobileBar = () => (
 
 const REPLIES = [
   [/emergency|chest pain|breath|bleed|accident|unconscious/i, `This sounds urgent. Please call our 24/7 emergency line ${HOSPITAL.phone} right away, or come to the Emergency Department at Canal Bank, Johar Town, Lahore.`],
+  [/video|telehealth|online consult/i, 'Video consultations are available: on the Book Appointment page choose “Video consultation”, pick your doctor and time, then join the call from the patient portal at your appointment time.'],
   [/appointment|book|visit|consult/i, 'You can request an appointment on the Book Appointment page — choose a department and doctor, pick a date, and the hospital will confirm your visit. Or call 042 111 223 377.'],
   [/robot/i, `DHMC is among the pioneers of robotic surgery in Pakistan. For robotic surgery consultations, call ${HOSPITAL.roboticPhone}.`],
   [/mri|ct scan|pet|scan|ultrasound|x-?ray/i, 'Our radiology department offers MRI, CT (including Punjab’s first 640-slice cardiac CT), PET scan, ultrasound, mammography, echocardiography and ETT. See Departments → Radiology & Diagnostic Imaging.'],
@@ -395,39 +438,92 @@ const REPLIES = [
 ];
 export function Chat() {
   const [open, setOpen] = useState(false);
-  const [msgs, setMsgs] = useState([{ from: 'bot', text: 'Assalam-o-Alaikum, I’m the DHMC assistant. Ask me about appointments, departments, doctors or lab packages. For emergencies call 042 111 223 377.' }]);
+  const [tab, setTab] = useState('ai'); // 'ai' | 'live'
+  const [msgs, setMsgs] = useState([{ from: 'bot', text: 'Assalam-o-Alaikum, I’m the DHMC AI assistant. Ask me about appointments, departments, doctors or lab packages. For emergencies call 042 111 223 377.' }]);
   const [text, setText] = useState('');
-  const nav = useNavigate(); const { addMessage, showToast } = useStore();
-  const bodyRef = useRef(null);
-  useEffect(() => { bodyRef.current?.scrollTo({ top: 99999 }); }, [msgs, open]);
   const [typing, setTyping] = useState(false);
+  const { chatThreads, startThread, sendChat, markThreadRead, settings } = useStore();
+  const [threadId, setThreadId] = useState(() => { try { return localStorage.getItem('dhmc-chat-thread') || ''; } catch { return ''; } });
+  const [liveForm, setLiveForm] = useState({ name: settings?.name === 'Demo Patient' ? '' : settings?.name || '', phone: '' });
+  const [liveText, setLiveText] = useState('');
+  const bodyRef = useRef(null);
+  const thread = chatThreads.find(t => t.id === threadId);
+  const unread = thread?.unreadPatient || 0;
+  useEffect(() => { bodyRef.current?.scrollTo({ top: 99999 }); }, [msgs, open, tab, thread?.messages.length]);
+  useEffect(() => { if (open && tab === 'live' && threadId) markThreadRead(threadId, 'patient'); }, [open, tab, threadId, thread?.messages.length]);
+
   const resolve = t => {
     const low = t.toLowerCase();
     const doc = DOCTORS.find(d => low.includes(d.name.replace(/^Dr\.?\s*/i, '').toLowerCase()));
-    if (doc) return `${doc.name} — ${doc.department || doc.specialty}.${doc.qualifications ? ' ' + doc.qualifications + '.' : ''}${doc.timings ? ' Clinic timings: ' + doc.timings + '.' : ''} You can book a visit from the Doctors page or call ${HOSPITAL.phone}.`;
+    if (doc) return `${doc.name} — ${doc.department || doc.specialty}.${doc.qualifications ? ' ' + doc.qualifications + '.' : ''}${doc.timings ? ' Clinic timings: ' + doc.timings + '.' : ''} You can book a visit (in-person or video) from the Doctors page or call ${HOSPITAL.phone}.`;
     const dept = DEPARTMENTS.find(d => low.includes(d.name.toLowerCase().split(/[\s&]+/)[0]) && d.name.length > 4);
     if (dept && /(department|clinic|treatment|service|doctor|specialist|timing|book)/.test(low))
       return `${dept.name}: ${dept.summary} Request an appointment online or call ${HOSPITAL.phone}.`;
     const hit = REPLIES.find(([re]) => re.test(t));
-    return hit ? hit[1] : 'I can help with appointments, departments, doctors, lab packages and directions. For anything medical or urgent, please call 042 111 223 377 — I can’t diagnose or prescribe.';
+    return hit ? hit[1] : 'I can help with appointments, departments, doctors, lab packages and directions. For anything medical or urgent, please call 042 111 223 377 — I can’t diagnose or prescribe. You can also switch to Live Chat to talk to our team.';
   };
-  const send = raw => {
+  const sendAi = raw => {
     const t = (raw ?? text).trim(); if (!t) return;
     setText(''); setMsgs(m => [...m, { from: 'me', text: t }]); setTyping(true);
     setTimeout(() => { setTyping(false); setMsgs(m => [...m, { from: 'bot', text: resolve(t) }]); }, 750);
   };
-  const handoff = () => { addMessage({ from: 'Website visitor (live chat)', text: msgs.filter(m => m.from === 'me').map(m => m.text).join(' | ') || 'Requested live chat' }); showToast('Connected — our team will reply in the portal inbox (demo)'); nav('/portal'); };
+  const startLive = e => {
+    e.preventDefault();
+    const name = liveForm.name.trim() || 'Website visitor';
+    const id = startThread(name, liveForm.phone.trim());
+    try { localStorage.setItem('dhmc-chat-thread', id); } catch {}
+    setThreadId(id);
+    setTimeout(() => sendChat(id, 'team', `Assalam-o-Alaikum ${name}, you are connected to the DHMC team (demo). How can we help? For emergencies please call ${HOSPITAL.phone}.`), 600);
+  };
+  const sendLive = e => {
+    e.preventDefault();
+    const t = liveText.trim(); if (!t || !threadId) return;
+    setLiveText(''); sendChat(threadId, 'patient', t);
+  };
   return <>
-    {open && <div className="chat-panel" role="dialog" aria-label="DHMC assistant">
-      <div className="chat-head"><b>DHMC Assistant</b><small>Appointments · Departments · Doctors</small></div>
-      <div className="chat-body" ref={bodyRef}>{msgs.map((m, i) => <div key={i} className={`msg ${m.from === 'me' ? 'me' : ''}`}>{m.text}</div>)}{typing && <div className="msg typing" aria-label="Assistant is typing"><i /><i /><i /></div>}</div>
-      <div className="suggest">{['Book appointment', 'Cardiology department', 'Lab packages', 'Emergency', 'Clinic timings'].map(s => <button key={s} onClick={() => send(s)}>{s}</button>)}
-        <button onClick={handoff}>Talk to our team</button></div>
-      <form className="chat-foot" onSubmit={e => { e.preventDefault(); send(); }}>
-        <input value={text} onChange={e => setText(e.target.value)} placeholder="Type your question…" aria-label="Chat message" />
-        <button className="btn btn-pine btn-sm" type="submit">Send</button>
-      </form>
+    {open && <div className="chat-panel" role="dialog" aria-label="DHMC chat">
+      <div className="chat-head">
+        <b>Chat with DHMC</b><small><span className="online-dot" /> Team online · Emergency {HOSPITAL.phone}</small>
+        <div className="chat-tabs" role="tablist" aria-label="Chat mode">
+          <button role="tab" aria-selected={tab === 'ai'} className={tab === 'ai' ? 'on' : ''} onClick={() => setTab('ai')}>AI Assistant</button>
+          <button role="tab" aria-selected={tab === 'live'} className={tab === 'live' ? 'on' : ''} onClick={() => setTab('live')}>
+            Live Chat{unread > 0 && tab !== 'live' ? ` (${unread})` : ''}</button>
+        </div>
+      </div>
+      {tab === 'ai' ? <>
+        <div className="chat-body" ref={bodyRef}>{msgs.map((m, i) => <div key={i} className={`msg ${m.from === 'me' ? 'me' : ''}`}>{m.text}</div>)}{typing && <div className="msg typing" aria-label="Assistant is typing"><i /><i /><i /></div>}</div>
+        <div className="suggest">{['Book appointment', 'Video consultation', 'Cardiology department', 'Lab packages', 'Emergency', 'Clinic timings'].map(s => <button key={s} onClick={() => sendAi(s)}>{s}</button>)}
+          <button onClick={() => setTab('live')}>Talk to our team →</button></div>
+        <form className="chat-foot" onSubmit={e => { e.preventDefault(); sendAi(); }}>
+          <input value={text} onChange={e => setText(e.target.value)} placeholder="Ask the AI assistant…" aria-label="AI chat message" />
+          <button className="btn btn-pine btn-sm" type="submit">Send</button>
+        </form>
+      </> : !thread ? <>
+        <div className="chat-body" ref={bodyRef}>
+          <div className="msg">You are about to chat with the <b>DHMC hospital team</b> (demo). Share your name so we can help you. For emergencies, call <b>{HOSPITAL.phone}</b> instead of chatting.</div>
+        </div>
+        <form className="live-start" onSubmit={startLive}>
+          <div className="field"><label>Your name</label>
+            <input value={liveForm.name} onChange={e => setLiveForm({ ...liveForm, name: e.target.value })} placeholder="e.g. Muhammad Ahmad" required /></div>
+          <div className="field"><label>Mobile number (optional)</label>
+            <input value={liveForm.phone} onChange={e => setLiveForm({ ...liveForm, phone: e.target.value })} placeholder="03xx-xxxxxxx" /></div>
+          <button className="btn btn-gold" type="submit" style={{ width: '100%' }}><Icon name="chat" size={18} /> Start live chat</button>
+          <p className="live-note">Typically replies within a few minutes during hospital hours (demo — replies come from the admin inbox).</p>
+        </form>
+      </> : <>
+        <div className="chat-body" ref={bodyRef}>
+          {thread.messages.length === 0 && <div className="msg">Connected. Send your first message to the DHMC team.</div>}
+          {thread.messages.map((m, i) => <div key={i} className={`msg ${m.from === 'patient' ? 'me' : ''}`}>{m.text}</div>)}
+        </div>
+        <form className="chat-foot" onSubmit={sendLive}>
+          <input value={liveText} onChange={e => setLiveText(e.target.value)} placeholder="Message the hospital team…" aria-label="Live chat message" />
+          <button className="btn btn-pine btn-sm" type="submit">Send</button>
+        </form>
+      </>}
     </div>}
-    <button className="chat-fab" onClick={() => setOpen(!open)} aria-expanded={open}><Icon name="chat" size={19} /> {open ? 'Close' : 'Ask DHMC'}</button>
+    <button className="chat-fab" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Close chat' : 'Open chat — AI assistant and live chat'}>
+      <Icon name="chat" size={19} /> <span>{open ? 'Close' : 'Chat · AI + Live'}</span>
+      {!open && unread > 0 && <span className="fab-badge" aria-label={`${unread} unread replies`}>{unread}</span>}
+    </button>
   </>;
 }

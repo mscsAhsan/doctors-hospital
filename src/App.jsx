@@ -14,6 +14,7 @@ const DoctorProfile = lazy(() => importers.doctors().then(m => ({ default: m.Doc
 const Booking = lazy(importers.booking);
 const Portal = lazy(importers.portal);
 const Admin = lazy(importers.admin);
+const VideoRoom = lazy(importers.video);
 const About = lazy(() => importers.misc().then(m => ({ default: m.About })));
 const LabPackages = lazy(() => importers.misc().then(m => ({ default: m.LabPackages })));
 const Emergency = lazy(() => importers.misc().then(m => ({ default: m.Emergency })));
@@ -54,6 +55,7 @@ export default function App() {
         <Route path="/book" element={<Booking />} />
         <Route path="/portal" element={<Portal />} />
         <Route path="/admin" element={<Admin />} />
+        <Route path="/video/:ref" element={<VideoRoom />} />
         <Route path="/about" element={<About />} />
         <Route path="/lab-packages" element={<LabPackages />} />
         <Route path="/emergency" element={<Emergency />} />

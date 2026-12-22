@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { HOSPITAL, docById, doctorImage } from '../data';
-import { Avatar, DoctorCard, Icon, PageHero } from '../components';
+import { Avatar, DoctorCard, DoctorRow, Icon, PageHero } from '../components';
 import { useStore } from '../store';
 
 export function Doctors() {
@@ -74,7 +74,7 @@ export function DoctorProfile() {
         </tbody></table></div>
         <div className="notice" style={{ marginTop: 20 }}>Appointment requests are confirmed by the hospital before your visit. For urgent care, call the 24/7 emergency line <b>{HOSPITAL.phone}</b>.</div>
         {related.length > 0 && <><h3 style={{ margin: '34px 0 18px' }}>More in {d.department}</h3>
-          <div className="grid2">{related.map(r => <DoctorCard key={r.id} d={r} />)}</div></>}
+          <div className="grid2 doc-row-grid">{related.map(r => <DoctorRow key={r.id} d={r} />)}</div></>}
       </div>
     </div></section>
   </>;
