@@ -46,8 +46,10 @@ export function Doctors() {
 }
 
 export function DoctorProfile() {
-  const { id } = useParams(); const d = docById(id);
+  const { id } = useParams();
   const { doctors } = useStore();
+  /* Store doctor (admin-edited timings + visibility), not static data. */
+  const d = doctors.find(x => x.id === id);
   if (!d) return <section className="section"><div className="wrap"><h2>Doctor not found</h2><Link className="btn btn-pine" to="/doctors">All doctors</Link></div></section>;
   const related = doctors.filter(x => x.id !== d.id && x.department === d.department).slice(0, 4);
   const photo = doctorImage(d);

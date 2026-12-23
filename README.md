@@ -30,6 +30,14 @@ npm run preview
   reloading `/doctors` etc. will not 404.
 - **Netlify:** build `npm run build`, publish `dist`; `public/_redirects` handles SPA routing.
 
+**v6:** chatbot FAB fixed (a stray `position:relative` override had dropped it
+into page flow after the footer); Patient Portal and Hospital Admin rebuilt as
+full dashboard apps — dark-emerald sidebar (grouped nav, badges, collapse to
+icon rail, mobile drawer), topbar search/notifications/profile, KPI cards,
+charts, tables with filters/pagination, detail drawers. Sections live in the
+URL (`/portal?s=visits`, `/admin?s=appointments`) so refresh keeps your place.
+Public header/footer are hidden inside the dashboards; the chat button stays.
+
 ## What's inside
 - Home (since-2000 badge, stats, centres of excellence, facilities, consultants,
   patient-portal section, lab packages, news), Departments (47) + detail,

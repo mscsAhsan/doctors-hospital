@@ -14,9 +14,13 @@ const seed = () => ({
     { ref: 'DHMC-8K2P4Q', department: 'Heart & Vascular', doctor: DOCTORS[0]?.name || 'Consultant Cardiologist', date: offset(2), time: '11:30 AM', patient: 'Demo Patient', phone: '0300-0000000', status: 'Scheduled', type: 'in-person', demo: true },
     { ref: 'DHMC-VID7K2', department: 'Internal Medicine', doctor: DOCTORS[4]?.name || 'Consultant Physician', date: offset(1), time: '04:00 PM', patient: 'Demo Patient', phone: '0300-0000000', status: 'Scheduled', type: 'video', demo: true },
     { ref: 'DHMC-3M7X1A', department: 'Radiology & Diagnostics', doctor: 'Radiology Department', date: offset(5), time: '09:00 AM', patient: 'Demo Patient', phone: '0300-0000000', status: 'Requested', type: 'in-person', demo: true },
+    { ref: 'DHMC-9Q4W7E', department: 'Internal Medicine', doctor: DOCTORS[4]?.name || 'Consultant Physician', date: offset(-3), time: '04:00 PM', patient: 'Demo Patient', phone: '0300-0000000', status: 'Completed', type: 'video', demo: true },
+    { ref: 'DHMC-5T8R2Y', department: 'Heart & Vascular', doctor: DOCTORS[0]?.name || 'Consultant Cardiologist', date: offset(-12), time: '11:30 AM', patient: 'Demo Patient', phone: '0300-0000000', status: 'Completed', type: 'in-person', demo: true },
   ],
   messages: [
     { id: 1, from: 'Demo Patient', text: 'Assalam-o-Alaikum, I want to ask about MRI timings.', read: false, kind: 'message', demo: true },
+    { id: 2, from: 'Demo Patient', kind: 'home-sampling', package: 'Executive Health Checkup', phone: '0300-0000000', status: 'new', read: false, demo: true,
+      text: `Home sampling request: Executive Health Checkup on ${offset(2)} at Johar Town, Lahore (Phone: 0300-0000000)` },
   ],
   chatThreads: [
     { id: 'thread-demo', name: 'Demo Patient', phone: '0300-0000000', unreadTeam: 0, unreadPatient: 0, demo: true,
@@ -27,11 +31,15 @@ const seed = () => ({
   ],
   notifications: [
     { id: 'n-seed', text: 'Your video consultation is scheduled — join from the patient portal at your appointment time.', at: now(), read: false, kind: 'appointment' },
+    { id: 'n-seed-2', text: 'Your Executive Health Checkup report (demo) is ready in Lab Reports.', at: now(), read: false, kind: 'lab' },
+    { id: 'n-seed-3', text: 'Reminder: please arrive 15 minutes before your in-person visit with your CNIC.', at: now(), read: true, kind: 'info' },
   ],
   activity: [{ id: 'a-seed', text: 'Demo workspace initialised', at: now() }],
   hiddenDepts: [], hiddenDoctors: [], doctorTimings: {},
-  site: { announcementOn: false, announcement: 'Free health screening camp this Sunday at DHMC Johar Town — walk-ins welcome.' },
-  settings: { name: 'Demo Patient', phone: '0300-0000000', email: 'patient@example.com', reminders: true },
+  site: { announcementOn: false, announcement: 'Free health screening camp this Sunday at DHMC Johar Town — walk-ins welcome.',
+    emergencyOn: true, emergencyText: '24/7 Emergency 042 111 223 377' },
+  settings: { name: 'Demo Patient', phone: '0300-0000000', email: 'patient@example.com', reminders: true,
+    bloodGroup: 'B+', family: [{ id: 'fam-seed', name: 'Demo Family Member', relation: 'Spouse', phone: '0300-0000000' }] },
 });
 
 /* Merge saved state over fresh defaults so older browsers gain the new
@@ -42,8 +50,14 @@ function load() {
     const raw = localStorage.getItem(KEY);
     if (!raw) return base;
     const saved = JSON.parse(raw);
-    const merged = { ...base, ...saved, site: { ...base.site, ...(saved.site || {}) } };
+    const merged = { ...base, ...saved,
+      site: { ...base.site, ...(saved.site || {}) },
+      settings: { ...base.settings, ...(saved.settings || {}),
+        family: saved.settings?.family ?? base.settings.family } };
     merged.appointments = (merged.appointments || []).map(a => ({ type: 'in-person', ...a }));
+    /* v6: home-sampling workflow status (new -> booked -> completed) */
+    merged.messages = (merged.messages || []).map(m => m.kind === 'home-sampling' && !m.status
+      ? { ...m, status: m.read ? 'booked' : 'new' } : m);
     if (!merged.appointments.some(a => a.type === 'video'))
       merged.appointments = [base.appointments[1], ...merged.appointments];
     return merged;
@@ -70,7 +84,8 @@ export function StoreProvider({ children }) {
     chatThreads: state.chatThreads || [],
     notifications: state.notifications || [],
     activity: state.activity || [],
-    site: state.site || { announcementOn: false, announcement: '' },
+    site: { emergencyOn: true, emergencyText: '24/7 Emergency 042 111 223 377', ...(state.site || {}) },
+    settings: { family: [], reminders: true, ...(state.settings || {}) },
     toast, showToast,
 
     addAppointment: a => setState(s => notify(log({ ...s, appointments: [a, ...s.appointments] },
@@ -90,9 +105,16 @@ export function StoreProvider({ children }) {
         `Reschedule requested for ${ref} → ${date} ${time}`),
       `Reschedule requested for ${ref} — the hospital will confirm the new time.`, 'appointment')),
 
-    addMessage: m => setState(s => log({ ...s, messages: [{ id: Date.now(), read: false, kind: 'message', ...m }, ...s.messages] },
+    addMessage: m => setState(s => log({ ...s, messages: [{ id: Date.now(), read: false, kind: 'message',
+        ...(m.kind === 'home-sampling' ? { status: 'new' } : {}), ...m }, ...s.messages] },
       `New ${m.kind === 'home-sampling' ? 'home-sampling request' : 'inbox message'} from ${m.from}`)),
     markRead: id => setState(s => ({ ...s, messages: s.messages.map(m => m.id === id ? { ...m, read: true } : m) })),
+    setMessageStatus: (id, status) => setState(s => notify(
+      log({ ...s, messages: s.messages.map(m => m.id === id ? { ...m, status, read: status !== 'new' } : m) },
+        `Home-sampling request → ${status}`),
+      status === 'booked' ? 'Your home-sampling visit is booked — our team will call to confirm the time.'
+        : status === 'completed' ? 'Home sampling completed — your report will appear under Lab Reports.'
+        : 'Your home-sampling request was updated.', 'lab')),
     replyMessage: (id, text) => setState(s => notify(
       log({ ...s, messages: s.messages.map(m => m.id === id ? { ...m, read: true, reply: text } : m) },
         'Hospital team replied to an inbox message'),
@@ -120,6 +142,7 @@ export function StoreProvider({ children }) {
     })),
 
     markNotificationsRead: () => setState(s => ({ ...s, notifications: (s.notifications || []).map(n => ({ ...n, read: true })) })),
+    markNotificationRead: id => setState(s => ({ ...s, notifications: (s.notifications || []).map(n => n.id === id ? { ...n, read: true } : n) })),
     toggleDoctor: id => setState(s => log({ ...s, hiddenDoctors: (s.hiddenDoctors || []).includes(id) ? s.hiddenDoctors.filter(x => x !== id) : [...(s.hiddenDoctors || []), id] },
       `Doctor visibility toggled (${id})`)),
     setDoctorTiming: (id, timings) => setState(s => log({ ...s, doctorTimings: { ...(s.doctorTimings || {}), [id]: timings } },

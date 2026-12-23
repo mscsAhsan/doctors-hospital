@@ -34,6 +34,21 @@ const PATHS = {
   bell: 'M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z M10 21a2.2 2.2 0 0 0 4 0',
   card: 'M3 6h18v12H3z M3 10h18 M7 15h4',
   send: 'M21 3L10 14 M21 3l-7 18-4-7-7-4z',
+  grid: 'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z',
+  gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 M18.4 5.6l-2.1 2.1 M7.7 16.3l-2.1 2.1',
+  help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7 M12 17h.01',
+  download: 'M12 4v11 M7 11l5 5 5-5 M5 20h14',
+  check: 'M4.5 12.5l5 5L19.5 7',
+  x: 'M6 6l12 12 M18 6L6 18',
+  menu: 'M4 7h16 M4 12h16 M4 17h16',
+  activity: 'M3 12h4l2.5-6 4 12L16 12h5',
+  home: 'M4 11l8-7 8 7 M6.5 9.5V20h11V9.5',
+  trash: 'M4 7h16 M9 7V4h6v3 M6.5 7l1 13h9l1-13 M10 11v6 M14 11v6',
+  plus: 'M12 5v14 M5 12h14',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4.5 20c1-3.6 4-5.4 7.5-5.4s6.5 1.8 7.5 5.4',
+  chevL: 'M14.5 5.5L8 12l6.5 6.5',
+  external: 'M14 4h6v6 M20 4L11 13 M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4',
+  inbox: 'M4 5h16v11h-5l-2 3h-2l-2-3H4z M4 13h5l2 3h2l2-3h5',
 };
 export const Icon = ({ name, size = 22 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={PATHS[name] || PATHS.cross} /></svg>
@@ -310,7 +325,8 @@ export function Header() {
     {site?.announcementOn && site.announcement &&
       <div className="announce" role="status"><div className="wrap"><Icon name="bell" size={16} /> {site.announcement}</div></div>}
     <div className="topbar"><div className="wrap">
-      <a className="emg" href={HOSPITAL.phoneHref}><Icon name="phone" size={15} /> 24/7 Emergency&nbsp;{HOSPITAL.phone}</a>
+      {site?.emergencyOn !== false &&
+        <a className="emg" href={HOSPITAL.phoneHref}><Icon name="phone" size={15} /> {site?.emergencyText || `24/7 Emergency ${HOSPITAL.phone}`}</a>}
       <a className="hide-m" href={`mailto:${HOSPITAL.email}`}><Icon name="mail" size={15} /> {HOSPITAL.email}</a>
       <span className="hide-m" style={{ gap: 7, alignItems: 'center' }}><Icon name="pin" size={15} /> Canal Bank, Johar Town, Lahore</span>
       <span className="sp" />
@@ -442,19 +458,32 @@ export function Chat() {
   const [msgs, setMsgs] = useState([{ from: 'bot', text: 'Assalam-o-Alaikum, I’m the DHMC AI assistant. Ask me about appointments, departments, doctors or lab packages. For emergencies call 042 111 223 377.' }]);
   const [text, setText] = useState('');
   const [typing, setTyping] = useState(false);
-  const { chatThreads, startThread, sendChat, markThreadRead, settings } = useStore();
+  const { chatThreads, startThread, sendChat, markThreadRead, settings, doctors: storeDoctors } = useStore();
   const [threadId, setThreadId] = useState(() => { try { return localStorage.getItem('dhmc-chat-thread') || ''; } catch { return ''; } });
   const [liveForm, setLiveForm] = useState({ name: settings?.name === 'Demo Patient' ? '' : settings?.name || '', phone: '' });
   const [liveText, setLiveText] = useState('');
   const bodyRef = useRef(null);
+  const panelRef = useRef(null);
   const thread = chatThreads.find(t => t.id === threadId);
-  const unread = thread?.unreadPatient || 0;
+  /* Unread badge: the visitor's own thread, or the portal demo thread when
+     no widget thread exists yet (admin replies there still badge the FAB). */
+  const unread = thread ? (thread.unreadPatient || 0)
+    : (chatThreads.find(t => t.id === 'thread-demo')?.unreadPatient || 0);
   useEffect(() => { bodyRef.current?.scrollTo({ top: 99999 }); }, [msgs, open, tab, thread?.messages.length]);
   useEffect(() => { if (open && tab === 'live' && threadId) markThreadRead(threadId, 'patient'); }, [open, tab, threadId, thread?.messages.length]);
+  /* Escape closes; other UI (portal Messages) can open a tab via event. */
+  useEffect(() => {
+    const onKey = e => { if (e.key === 'Escape') setOpen(false); };
+    const onOpen = e => { setTab(e.detail?.tab === 'live' ? 'live' : 'ai'); setOpen(true); };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('dhmc:open-chat', onOpen);
+    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('dhmc:open-chat', onOpen); };
+  }, []);
+  useEffect(() => { if (open) panelRef.current?.querySelector('input')?.focus({ preventScroll: true }); }, [open, tab]);
 
   const resolve = t => {
     const low = t.toLowerCase();
-    const doc = DOCTORS.find(d => low.includes(d.name.replace(/^Dr\.?\s*/i, '').toLowerCase()));
+    const doc = (storeDoctors?.length ? storeDoctors : DOCTORS).find(d => low.includes(d.name.replace(/^Dr\.?\s*/i, '').toLowerCase()));
     if (doc) return `${doc.name} — ${doc.department || doc.specialty}.${doc.qualifications ? ' ' + doc.qualifications + '.' : ''}${doc.timings ? ' Clinic timings: ' + doc.timings + '.' : ''} You can book a visit (in-person or video) from the Doctors page or call ${HOSPITAL.phone}.`;
     const dept = DEPARTMENTS.find(d => low.includes(d.name.toLowerCase().split(/[\s&]+/)[0]) && d.name.length > 4);
     if (dept && /(department|clinic|treatment|service|doctor|specialist|timing|book)/.test(low))
@@ -481,8 +510,9 @@ export function Chat() {
     setLiveText(''); sendChat(threadId, 'patient', t);
   };
   return <>
-    {open && <div className="chat-panel" role="dialog" aria-label="DHMC chat">
+    {open && <div className="chat-panel" role="dialog" aria-label="DHMC chat" ref={panelRef}>
       <div className="chat-head">
+        <button className="chat-close" onClick={() => setOpen(false)} aria-label="Close chat"><Icon name="x" size={17} /></button>
         <b>Chat with DHMC</b><small><span className="online-dot" /> Team online · Emergency {HOSPITAL.phone}</small>
         <div className="chat-tabs" role="tablist" aria-label="Chat mode">
           <button role="tab" aria-selected={tab === 'ai'} className={tab === 'ai' ? 'on' : ''} onClick={() => setTab('ai')}>AI Assistant</button>

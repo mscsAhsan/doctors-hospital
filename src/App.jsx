@@ -24,6 +24,17 @@ const NotFound = lazy(() => importers.misc().then(m => ({ default: m.NotFound })
 
 export default function App() {
   const { pathname, hash } = useLocation();
+  /* v6: /portal and /admin are full dashboard apps with their own shell —
+     public Header/Footer/MobileBar/BackTop are hidden there (chat FAB
+     stays and keeps working). In the video room the FAB + mobile bar are
+     hidden too: the room has its own in-call chat, and floating buttons
+     would cover the call controls. */
+  const isDash = pathname === '/portal' || pathname === '/admin';
+  const isVideo = pathname.startsWith('/video/');
+  useEffect(() => {
+    document.body.classList.toggle('dash-mode', isDash);
+    document.body.classList.toggle('video-mode', isVideo);
+  }, [isDash, isVideo]);
   useEffect(() => {
     if (hash) { const t = setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' }), 60); return () => clearTimeout(t); }
     window.scrollTo(0, 0);
@@ -43,8 +54,8 @@ export default function App() {
       document.removeEventListener('touchstart', warm);
     };
   }, []);
-  return <>
-    <Header />
+  return <div className={isDash ? 'in-dash' : isVideo ? 'in-video' : undefined}>
+    {!isDash && <Header />}
     <main><Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -64,6 +75,9 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense></main>
-    <Footer /><MobileBar /><Chat /><BackTop />
-  </>;
+    {!isDash && <Footer />}
+    {!isDash && !isVideo && <MobileBar />}
+    {!isVideo && <Chat />}
+    {!isDash && <BackTop />}
+  </div>;
 }
